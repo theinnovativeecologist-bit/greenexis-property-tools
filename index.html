@@ -1,0 +1,576 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Greenexis Property Tools | Free UK Property & Mortgage Calculators 2026/27</title>
+
+    <meta name="description" content="Calculate UK stamp duty, mortgage overpayments, buy-to-let rental yields and moving costs with Greenexis Property Tools. Free, instant property calculators for 2026/27.">
+
+    <meta name="keywords" content="UK property calculators, stamp duty calculator, mortgage overpayment calculator, buy to let yield calculator, moving house costs calculator, 2026/27">
+
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Greenexis Property Tools">
+    <meta name="theme-color" content="#0F172A">
+
+    <link rel="canonical" href="https://www.greenexisgroup.co.uk/">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0F172A',
+                        emerald: '#059669',
+                        emeraldLight: '#ECFDF5'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        }
+
+        .calculator-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .calculator-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        .nav-link {
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #059669;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-slate-700 antialiased">
+
+    <!-- NAVIGATION -->
+    <header class="bg-navy text-white shadow-lg">
+        <nav class="max-w-7xl mx-auto px-6 py-5">
+
+            <div class="flex flex-wrap items-center justify-between gap-4">
+
+                <a href="index.html"
+                   class="text-2xl font-extrabold tracking-tight">
+                    Greenexis Group Ltd <span class="text-emerald-400">UK</span>
+                </a>
+
+                <button
+                    id="menu-toggle"
+                    class="md:hidden text-white text-2xl"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="mobile-menu">
+                    ☰
+                </button>
+
+                <div class="hidden md:flex flex-wrap items-center gap-6 text-sm font-medium">
+
+                    <a href="index.html" class="text-emerald-400">
+                        Home
+                    </a>
+
+                    <a href="stamp-duty-calculator.html" class="nav-link">
+                        Stamp Duty
+                    </a>
+
+                    <a href="mortgage-overpayment-calculator.html" class="nav-link">
+                        Mortgage Overpayment
+                    </a>
+
+                    <a href="buy-to-let-yield-calculator.html" class="nav-link">
+                        Buy-to-Let Yield
+                    </a>
+
+                    <a href="moving-house-cost-calculator.html" class="nav-link">
+                        Moving Costs
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- MOBILE NAVIGATION -->
+            <div id="mobile-menu"
+                 class="hidden md:hidden flex-col gap-4 pt-6 text-sm font-medium">
+
+                <a href="index.html" class="text-emerald-400">
+                    Home
+                </a>
+
+                <a href="stamp-duty-calculator.html" class="nav-link">
+                    Stamp Duty Calculator
+                </a>
+
+                <a href="mortgage-overpayment-calculator.html" class="nav-link">
+                    Mortgage Overpayment Calculator
+                </a>
+
+                <a href="buy-to-let-yield-calculator.html" class="nav-link">
+                    Buy-to-Let Yield Calculator
+                </a>
+
+                <a href="moving-house-cost-calculator.html" class="nav-link">
+                    Moving House Cost Calculator
+                </a>
+
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <main>
+
+        <section class="bg-slate-50 border-b border-slate-100">
+
+            <div class="max-w-7xl mx-auto px-6 py-20 md:py-28">
+
+                <div class="max-w-3xl mx-auto text-center">
+
+                    <span class="inline-flex items-center gap-2 bg-emeraldLight text-emerald-700 px-4 py-2 rounded-full text-sm font-semibold mb-6">
+                        <span class="w-2 h-2 bg-emerald rounded-full"></span>
+                        Free UK Property Calculators
+                    </span>
+
+                    <h1 class="text-4xl md:text-6xl font-extrabold text-navy leading-tight mb-6">
+                        Make Smarter Property Decisions with
+                        <span class="text-emerald">Greenexis Property Tools</span>
+                    </h1>
+
+                    <p class="text-lg md:text-xl text-slate-600 leading-relaxed mb-8">
+                        Take control of your property finances with free,
+                        easy-to-use UK property and mortgage calculators.
+                        From stamp duty and mortgage savings to rental
+                        yields and moving expenses, get the numbers you
+                        need to plan your next move.
+                    </p>
+
+                    <p class="text-sm text-slate-500 mb-9">
+                        Updated for the 2026/27 tax year. Instant estimates.
+                        No registration required.
+                    </p>
+
+                    <a href="#calculators"
+                       class="inline-flex items-center justify-center bg-emerald hover:bg-emerald-700 text-white font-semibold px-8 py-4 rounded-lg shadow-md transition">
+                        Explore Our Calculators
+                        <span class="ml-2">→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALCULATOR CARDS -->
+        <section id="calculators" class="py-20 md:py-24">
+
+            <div class="max-w-7xl mx-auto px-6">
+
+                <div class="text-center max-w-2xl mx-auto mb-14">
+
+                    <span class="text-emerald font-semibold text-sm uppercase tracking-wider">
+                        Our Free Tools
+                    </span>
+
+                    <h2 class="text-3xl md:text-4xl font-bold text-navy mt-3 mb-4">
+                        UK Property Calculators
+                    </h2>
+
+                    <p class="text-slate-600 text-lg">
+                        Whether you're buying your first home, investing
+                        in property or planning a move, our calculators
+                        help make the financial side easier to understand.
+                    </p>
+
+                </div>
+
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+
+
+                    <!-- STAMP DUTY -->
+                    <article class="calculator-card border border-slate-200 rounded-2xl p-7 flex flex-col bg-white">
+
+                        <div class="w-14 h-14 flex items-center justify-center bg-emeraldLight rounded-xl text-3xl mb-6"
+                             aria-hidden="true">
+                            🏠
+                        </div>
+
+                        <h3 class="text-xl font-bold text-navy mb-3">
+                            Stamp Duty Calculator
+                        </h3>
+
+                        <p class="text-slate-600 text-sm leading-relaxed mb-7 flex-grow">
+                            Calculate your estimated Stamp Duty Land Tax
+                            (SDLT) when buying property in England or
+                            Northern Ireland. Understand potential
+                            tax costs before making an offer.
+                        </p>
+
+                        <a href="stamp-duty-calculator.html"
+                           class="block text-center bg-navy hover:bg-slate-800 text-white font-semibold py-3 px-4 rounded-lg transition">
+                            Open Calculator →
+                        </a>
+
+                    </article>
+
+
+                    <!-- MORTGAGE OVERPAYMENT -->
+                    <article class="calculator-card border border-slate-200 rounded-2xl p-7 flex flex-col bg-white">
+
+                        <div class="w-14 h-14 flex items-center justify-center bg-emeraldLight rounded-xl text-3xl mb-6"
+                             aria-hidden="true">
+                            📉
+                        </div>
+
+                        <h3 class="text-xl font-bold text-navy mb-3">
+                            Mortgage Overpayment Calculator
+                        </h3>
+
+                        <p class="text-slate-600 text-sm leading-relaxed mb-7 flex-grow">
+                            Discover how regular or one-off mortgage
+                            overpayments could reduce your mortgage
+                            term and the total interest you pay.
+                        </p>
+
+                        <a href="mortgage-overpayment-calculator.html"
+                           class="block text-center bg-navy hover:bg-slate-800 text-white font-semibold py-3 px-4 rounded-lg transition">
+                            Open Calculator →
+                        </a>
+
+                    </article>
+
+
+                    <!-- BUY TO LET -->
+                    <article class="calculator-card border border-slate-200 rounded-2xl p-7 flex flex-col bg-white">
+
+                        <div class="w-14 h-14 flex items-center justify-center bg-emeraldLight rounded-xl text-3xl mb-6"
+                             aria-hidden="true">
+                            📊
+                        </div>
+
+                        <h3 class="text-xl font-bold text-navy mb-3">
+                            Buy-to-Let Yield Calculator
+                        </h3>
+
+                        <p class="text-slate-600 text-sm leading-relaxed mb-7 flex-grow">
+                            Estimate gross and net rental yields
+                            to help assess potential buy-to-let
+                            property investments and rental returns.
+                        </p>
+
+                        <a href="buy-to-let-yield-calculator.html"
+                           class="block text-center bg-navy hover:bg-slate-800 text-white font-semibold py-3 px-4 rounded-lg transition">
+                            Open Calculator →
+                        </a>
+
+                    </article>
+
+
+                    <!-- MOVING COSTS -->
+                    <article class="calculator-card border border-slate-200 rounded-2xl p-7 flex flex-col bg-white">
+
+                        <div class="w-14 h-14 flex items-center justify-center bg-emeraldLight rounded-xl text-3xl mb-6"
+                             aria-hidden="true">
+                            🚚
+                        </div>
+
+                        <h3 class="text-xl font-bold text-navy mb-3">
+                            Moving House Cost Calculator
+                        </h3>
+
+                        <p class="text-slate-600 text-sm leading-relaxed mb-7 flex-grow">
+                            Plan your moving budget by estimating
+                            solicitor fees, removals, surveys,
+                            mortgage fees and other property-related costs.
+                        </p>
+
+                        <a href="moving-house-cost-calculator.html"
+                           class="block text-center bg-navy hover:bg-slate-800 text-white font-semibold py-3 px-4 rounded-lg transition">
+                            Open Calculator →
+                        </a>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WHY USE Greenexis Property Tools -->
+        <section class="bg-slate-50 py-20 border-y border-slate-100">
+
+            <div class="max-w-5xl mx-auto px-6 text-center">
+
+                <h2 class="text-3xl font-bold text-navy mb-6">
+                    Property Calculations Made Simple
+                </h2>
+
+                <p class="text-slate-600 text-lg leading-relaxed mb-12">
+                    Property transactions involve some of life's biggest
+                    financial decisions. Greenexis Property Tools helps you understand
+                    the numbers with straightforward calculators designed
+                    for UK homeowners, homebuyers and property investors.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+
+                    <div>
+                        <div class="text-3xl font-extrabold text-emerald mb-2">
+                            Free
+                        </div>
+                        <h3 class="font-semibold text-navy mb-2">
+                            No Hidden Charges
+                        </h3>
+                        <p class="text-sm text-slate-600">
+                            Access our calculators without subscriptions
+                            or registration.
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="text-3xl font-extrabold text-emerald mb-2">
+                            Instant
+                        </div>
+                        <h3 class="font-semibold text-navy mb-2">
+                            Quick Results
+                        </h3>
+                        <p class="text-sm text-slate-600">
+                            Enter your figures and get useful estimates
+                            in seconds.
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="text-3xl font-extrabold text-emerald mb-2">
+                            UK Focused
+                        </div>
+                        <h3 class="font-semibold text-navy mb-2">
+                            Built for UK Property
+                        </h3>
+                        <p class="text-sm text-slate-600">
+                            Calculators designed around relevant UK
+                            property costs and financial considerations.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="bg-navy text-slate-300">
+
+        <div class="max-w-7xl mx-auto px-6 pt-14 pb-8">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 mb-12">
+
+
+                <!-- BRAND -->
+                <div>
+
+                    <a href="index.html"
+                       class="text-2xl font-extrabold text-white">
+                        Greenexis Group Ltd <span class="text-emerald-400">UK</span>
+                    </a>
+
+                    <p class="text-sm text-slate-400 mt-5 leading-relaxed max-w-sm">
+                        Helping UK homeowners, buyers and property
+                        investors make more informed property decisions
+                        through simple, free financial calculators.
+                    </p>
+
+                </div>
+
+
+                <!-- TOOLS -->
+                <div>
+
+                    <h3 class="text-white font-bold text-lg mb-5">
+                        Our Calculators
+                    </h3>
+
+                    <ul class="space-y-3 text-sm">
+
+                        <li>
+                            <a href="stamp-duty-calculator.html"
+                               class="hover:text-emerald-400 transition">
+                                Stamp Duty Calculator
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="mortgage-overpayment-calculator.html"
+                               class="hover:text-emerald-400 transition">
+                                Mortgage Overpayment Calculator
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="buy-to-let-yield-calculator.html"
+                               class="hover:text-emerald-400 transition">
+                                Buy-to-Let Yield Calculator
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="moving-house-cost-calculator.html"
+                               class="hover:text-emerald-400 transition">
+                                Moving House Cost Calculator
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- INFORMATION -->
+                <div>
+
+                    <h3 class="text-white font-bold text-lg mb-5">
+                        Greenexis Property Tools
+                    </h3>
+
+                    <ul class="space-y-3 text-sm">
+
+                        <li>
+                            <a href="index.html"
+                               class="hover:text-emerald-400 transition">
+                                Home
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="index.html#calculators"
+                               class="hover:text-emerald-400 transition">
+                                All Calculators
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- DISCLAIMER -->
+            <div class="border-t border-slate-700 pt-8 mb-8">
+
+                <h3 class="text-white font-semibold mb-3">
+                    Important Disclaimer
+                </h3>
+
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Greenexis Property Tools calculators provide informational
+                    estimates only. Results are based on the information
+                    entered by users and should not be considered
+                    definitive financial, tax, legal or mortgage advice.
+                    Calculations may not reflect every individual
+                    circumstance, applicable exemption, lender policy
+                    or legislative change. Tax rules and thresholds
+                    can change, so always verify relevant figures with
+                    HMRC or an appropriately qualified professional
+                    before making financial decisions. Greenexis Property Tools
+                    does not provide regulated financial advice.
+                </p>
+
+            </div>
+
+
+            <!-- COPYRIGHT -->
+            <div class="border-t border-slate-700 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+
+                <p class="text-xs text-slate-500">
+                    © <span id="current-year">2026</span> Greenexis Property Tools.
+                    All rights reserved.
+                </p>
+
+                <p class="text-xs text-slate-500">
+                    Free UK Property & Mortgage Calculators
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- VANILLA JAVASCRIPT -->
+    <script>
+
+        // Mobile navigation toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuToggle.addEventListener('click', () => {
+
+            const isExpanded =
+                menuToggle.getAttribute('aria-expanded') === 'true';
+
+            menuToggle.setAttribute(
+                'aria-expanded',
+                String(!isExpanded)
+            );
+
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+
+        });
+
+        // Close mobile menu after selecting a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+
+            link.addEventListener('click', () => {
+
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+
+                menuToggle.setAttribute('aria-expanded', 'false');
+
+            });
+
+        });
+
+        // Dynamic copyright year
+        document.getElementById('current-year').textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+</html>
+© 2026 Greenexis Group Ltd. All rights reserved.

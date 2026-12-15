@@ -1,0 +1,775 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Buy-to-Let Yield Calculator UK 2026/27 | Greenexis Property Tools</title>
+  <meta name="description" content="Calculate your UK buy-to-let gross and net rental yield, annual cash flow and estimated landlord tax under Section 24. Free property investment calculator.">
+  <meta name="keywords" content="buy to let yield calculator, rental yield calculator UK, gross rental yield, net rental yield, Section 24 tax calculator, landlord tax calculator">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.greenexisgroup.co.uk/buy-to-let-yield-calculator.html">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0F172A',
+            emerald: '#059669'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .result-card { transition: all .2s ease; }
+    .result-card:hover { transform: translateY(-2px); }
+    input, select { color-scheme: light; }
+    .faq-item summary { cursor: pointer; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+
+<body class="bg-white text-slate-700">
+
+  <!-- HEADER -->
+  <header class="bg-navy text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-5">
+        <a href="index.html" class="text-2xl font-extrabold tracking-tight">
+          Greenexis Group Ltd <span class="text-emerald-400">UK</span>
+        </a>
+
+        <button id="menuButton"
+          class="md:hidden rounded-lg border border-slate-600 px-3 py-2 text-sm"
+          aria-label="Toggle navigation"
+          aria-expanded="false">
+          Menu
+        </button>
+
+        <nav id="mainNav" class="hidden md:flex md:items-center md:gap-6 text-sm font-medium">
+          <a href="index.html" class="hover:text-emerald-400 transition">Home</a>
+          <a href="stamp-duty-calculator.html" class="hover:text-emerald-400 transition">Stamp Duty</a>
+          <a href="mortgage-overpayment-calculator.html" class="hover:text-emerald-400 transition">Mortgage Overpayment</a>
+          <a href="buy-to-let-yield-calculator.html" class="text-emerald-400">Buy-to-Let Yield</a>
+          <a href="moving-house-cost-calculator.html" class="hover:text-emerald-400 transition">Moving Costs</a>
+        </nav>
+      </div>
+
+      <nav id="mobileNav" class="hidden md:hidden pb-5 flex-col gap-4 text-sm font-medium">
+        <a href="index.html" class="hover:text-emerald-400">Home</a>
+        <a href="stamp-duty-calculator.html" class="hover:text-emerald-400">Stamp Duty</a>
+        <a href="mortgage-overpayment-calculator.html" class="hover:text-emerald-400">Mortgage Overpayment</a>
+        <a href="buy-to-let-yield-calculator.html" class="text-emerald-400">Buy-to-Let Yield</a>
+        <a href="moving-house-cost-calculator.html" class="hover:text-emerald-400">Moving Costs</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="bg-slate-50 border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center">
+      <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4">
+        Free UK Property Calculator
+      </span>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy tracking-tight mb-5">
+        Buy-to-Let Yield Calculator
+      </h1>
+
+      <p class="text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+        Work out your property's gross and net rental yield, estimate your annual cash flow and understand how Section 24 mortgage interest tax relief could affect your landlord profits.
+      </p>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <div class="grid lg:grid-cols-5 gap-8 items-start">
+
+      <!-- INPUTS -->
+      <section class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8">
+        <div class="mb-7">
+          <h2 class="text-2xl font-bold text-navy">Your rental property</h2>
+          <p class="text-sm text-slate-500 mt-2">Enter your property and rental figures below.</p>
+        </div>
+
+        <form id="yieldForm" class="space-y-5">
+
+          <div>
+            <label for="purchasePrice" class="block text-sm font-semibold text-slate-700 mb-2">
+              Property Purchase Price (£)
+            </label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">£</span>
+              <input type="number" id="purchasePrice" min="1" step="1000" value="250000"
+                class="w-full rounded-lg border border-slate-300 py-3 pl-8 pr-4 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                required>
+            </div>
+          </div>
+
+          <div>
+            <label for="deposit" class="block text-sm font-semibold text-slate-700 mb-2">
+              Deposit (£)
+            </label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">£</span>
+              <input type="number" id="deposit" min="0" step="1000" value="62500"
+                class="w-full rounded-lg border border-slate-300 py-3 pl-8 pr-4 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                required>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Used to estimate the mortgage balance.</p>
+          </div>
+
+          <div>
+            <label for="monthlyRent" class="block text-sm font-semibold text-slate-700 mb-2">
+              Monthly Rental Income (£)
+            </label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">£</span>
+              <input type="number" id="monthlyRent" min="0" step="50" value="1250"
+                class="w-full rounded-lg border border-slate-300 py-3 pl-8 pr-4 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                required>
+            </div>
+          </div>
+
+          <div>
+            <label for="interestRate" class="block text-sm font-semibold text-slate-700 mb-2">
+              Annual Mortgage Interest Rate (%)
+            </label>
+            <div class="relative">
+              <input type="number" id="interestRate" min="0" max="100" step="0.01" value="5"
+                class="w-full rounded-lg border border-slate-300 py-3 px-4 pr-10 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                required>
+              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400">%</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Assumes an interest-only mortgage for the cash flow estimate.</p>
+          </div>
+
+          <div>
+            <label for="agentFee" class="block text-sm font-semibold text-slate-700 mb-2">
+              Letting Agent Fee (%)
+            </label>
+            <div class="relative">
+              <input type="number" id="agentFee" min="0" max="100" step="0.1" value="10"
+                class="w-full rounded-lg border border-slate-300 py-3 px-4 pr-10 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                required>
+              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400">%</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Calculated as a percentage of annual rent.</p>
+          </div>
+
+          <div>
+            <label for="maintenance" class="block text-sm font-semibold text-slate-700 mb-2">
+              Annual Maintenance &amp; Insurance (£)
+            </label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">£</span>
+              <input type="number" id="maintenance" min="0" step="100" value="1200"
+                class="w-full rounded-lg border border-slate-300 py-3 pl-8 pr-4 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                required>
+            </div>
+          </div>
+
+          <div>
+            <label for="taxBand" class="block text-sm font-semibold text-slate-700 mb-2">
+              Landlord Income Tax Band
+            </label>
+            <select id="taxBand"
+              class="w-full rounded-lg border border-slate-300 py-3 px-4 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+              <option value="0.20">Basic Rate – 20%</option>
+              <option value="0.40" selected>Higher Rate – 40%</option>
+              <option value="0.45">Additional Rate – 45%</option>
+            </select>
+            <p class="text-xs text-slate-500 mt-1">Select your assumed marginal income tax rate.</p>
+          </div>
+
+          <div id="validationMessage" class="hidden rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm p-3" role="alert"></div>
+
+          <button type="button" id="resetButton"
+            class="w-full border border-slate-300 text-slate-700 font-semibold rounded-lg py-3 hover:bg-slate-50 transition">
+            Reset example figures
+          </button>
+
+        </form>
+      </section>
+
+      <!-- RESULTS -->
+      <section class="lg:col-span-3 space-y-6">
+
+        <div class="bg-navy rounded-2xl p-6 sm:p-8 text-white shadow-lg">
+          <p class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-2">
+            Estimated annual post-tax profit
+          </p>
+          <div id="postTaxProfit" class="text-4xl sm:text-5xl font-extrabold tracking-tight">£0</div>
+          <p class="text-sm text-slate-300 mt-3">
+            Your estimated annual rental cash flow after the simplified Section 24 tax calculation.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+
+          <div class="result-card bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+            <p class="text-sm text-slate-500 font-medium mb-2">Gross Rental Yield</p>
+            <div id="grossYield" class="text-3xl font-extrabold text-navy">0.00%</div>
+            <p class="text-xs text-slate-500 mt-2">Annual rent ÷ purchase price</p>
+          </div>
+
+          <div class="result-card bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+            <p class="text-sm text-slate-500 font-medium mb-2">Net Rental Yield</p>
+            <div id="netYield" class="text-3xl font-extrabold text-emerald">0.00%</div>
+            <p class="text-xs text-slate-500 mt-2">Rent after operating costs ÷ purchase price</p>
+          </div>
+
+          <div class="result-card bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+            <p class="text-sm text-slate-500 font-medium mb-2">Annual Net Cash Flow</p>
+            <div id="cashFlow" class="text-2xl font-extrabold text-navy">£0</div>
+            <p class="text-xs text-slate-500 mt-2">Before income tax</p>
+          </div>
+
+          <div class="result-card bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+            <p class="text-sm text-slate-500 font-medium mb-2">Estimated Annual Tax</p>
+            <div id="estimatedTax" class="text-2xl font-extrabold text-navy">£0</div>
+            <p class="text-xs text-slate-500 mt-2">After estimated Section 24 tax credit</p>
+          </div>
+
+        </div>
+
+        <!-- BREAKDOWN -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8">
+          <h3 class="text-xl font-bold text-navy mb-5">Annual rental income breakdown</h3>
+
+          <div class="space-y-4 text-sm">
+            <div class="flex justify-between gap-4">
+              <span class="text-slate-600">Annual rental income</span>
+              <strong id="annualRent" class="text-navy tabular-nums">£0</strong>
+            </div>
+
+            <div class="flex justify-between gap-4">
+              <span class="text-slate-600">Letting agent fees</span>
+              <strong id="agentCost" class="text-slate-700 tabular-nums">£0</strong>
+            </div>
+
+            <div class="flex justify-between gap-4">
+              <span class="text-slate-600">Maintenance and insurance</span>
+              <strong id="maintenanceCost" class="text-slate-700 tabular-nums">£0</strong>
+            </div>
+
+            <div class="flex justify-between gap-4">
+              <span class="text-slate-600">Estimated annual mortgage interest</span>
+              <strong id="mortgageCost" class="text-slate-700 tabular-nums">£0</strong>
+            </div>
+
+            <div class="border-t border-slate-300 pt-4 flex justify-between gap-4">
+              <span class="font-semibold text-navy">Cash flow before tax</span>
+              <strong id="breakdownCashFlow" class="text-navy tabular-nums">£0</strong>
+            </div>
+
+            <div class="flex justify-between gap-4">
+              <span class="text-slate-600">Taxable rental profit (simplified)</span>
+              <strong id="taxableProfit" class="text-slate-700 tabular-nums">£0</strong>
+            </div>
+
+            <div class="flex justify-between gap-4">
+              <span class="text-slate-600">Tax before finance cost credit</span>
+              <strong id="taxBeforeCredit" class="text-slate-700 tabular-nums">£0</strong>
+            </div>
+
+            <div class="flex justify-between gap-4">
+              <span class="text-slate-600">Estimated Section 24 tax credit</span>
+              <strong id="taxCredit" class="text-emerald tabular-nums">£0</strong>
+            </div>
+
+            <div class="border-t border-slate-300 pt-4 flex justify-between gap-4">
+              <span class="font-bold text-navy">Estimated post-tax profit</span>
+              <strong id="breakdownPostTax" class="text-emerald text-lg tabular-nums">£0</strong>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-lg bg-amber-50 border border-amber-200 p-4 text-xs leading-relaxed text-amber-900">
+            <strong>Important:</strong> This is an illustrative estimate, not a full tax calculation. It assumes an individual landlord, an interest-only mortgage, a constant interest rate and sufficient taxable income for the simplified tax-credit calculation. It does not account for personal allowances, other income, tax-band thresholds, adjusted basic-rate bands, carried-forward finance costs, property ownership structures or other tax adjustments.
+          </div>
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-5">
+          <h3 class="font-bold text-emerald-900 mb-2">How your figures are calculated</h3>
+          <p class="text-sm text-emerald-900 leading-relaxed">
+            Gross yield measures annual rent against the purchase price. Net yield deducts the letting agent fee and the maintenance and insurance allowance. Cash flow also deducts estimated mortgage interest. The tax estimate then applies your selected rate to rental profit before mortgage interest and deducts a simplified 20% finance-cost tax credit.
+          </p>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- SEO CONTENT -->
+    <article class="max-w-4xl mx-auto mt-20 prose prose-slate prose-lg">
+
+      <h2 class="text-3xl font-extrabold text-navy mb-6">
+        Understanding Buy-to-Let Rental Yield in the UK
+      </h2>
+
+      <p>
+        Investing in a buy-to-let property can provide a regular rental income and the potential for long-term capital growth. However, a property's asking price and monthly rent do not tell the whole story. Landlords need to understand the relationship between rental income, running costs, mortgage interest and tax before deciding whether an investment makes financial sense. A rental yield calculator helps turn these figures into useful percentages and estimates.
+      </p>
+
+      <p>
+        The two most common measures are gross rental yield and net rental yield. Both are expressed as a percentage of the property's purchase price, but they describe different aspects of an investment. Gross yield provides a quick comparison between properties, while net yield gives a better indication of income after selected operating costs.
+      </p>
+
+      <h3 class="text-2xl font-bold text-navy mt-10">What is gross rental yield?</h3>
+
+      <p>
+        Gross rental yield is the annual rent expressed as a percentage of the property's purchase price. To calculate it, multiply the monthly rent by twelve, divide the result by the purchase price, and multiply by 100.
+      </p>
+
+      <p>
+        For example, imagine buying a property for £250,000 and receiving £1,250 per month in rent. Your annual rental income would be £15,000. Dividing £15,000 by £250,000 gives a gross rental yield of 6%.
+      </p>
+
+      <p>
+        Gross yield is useful when comparing several potential investments because it is straightforward and does not require a detailed list of expenses. However, it should not be mistaken for the amount of money you will actually keep. It does not deduct letting fees, maintenance, insurance, mortgage interest, periods without tenants or tax. A property with an attractive gross yield may still produce a disappointing return once its costs are considered.
+      </p>
+
+      <h3 class="text-2xl font-bold text-navy mt-10">What is net rental yield?</h3>
+
+      <p>
+        Net rental yield takes selected operating expenses into account. These might include letting agent fees, routine maintenance and landlord insurance. The calculation used by this calculator subtracts those costs from annual rent before dividing the remaining amount by the purchase price.
+      </p>
+
+      <p>
+        Suppose the same £250,000 property earns £15,000 a year. If letting fees are 10% of rent, they cost £1,500. If maintenance and insurance cost another £1,200, the remaining rental income is £12,300. Dividing that figure by £250,000 produces a net rental yield of 4.92%.
+      </p>
+
+      <p>
+        This gives a more realistic view of the property's operating performance, but it is still not the same as net cash flow or profit. In particular, the yield calculation here excludes mortgage interest and income tax. Other expenses, such as licensing, safety checks, accountancy, service charges, ground rent and periods of vacancy, may also affect your actual return. Always check which costs are included when comparing published rental yields.
+      </p>
+
+      <h3 class="text-2xl font-bold text-navy mt-10">Understanding cash flow and mortgage interest</h3>
+
+      <p>
+        Rental yield measures the return relative to the property's purchase price. Cash flow instead measures the money left after income and expenses have been accounted for. This distinction matters particularly when a landlord uses a mortgage to finance the purchase.
+      </p>
+
+      <p>
+        This calculator estimates mortgage interest using the purchase price less the deposit, multiplied by the annual interest rate. It assumes an interest-only mortgage, so the mortgage balance is not reduced by monthly capital repayments. With a repayment mortgage, the monthly payment also includes capital repayment, and the cash flow calculation would need to reflect the full payment.
+      </p>
+
+      <p>
+        A landlord should also consider void periods, unexpected repairs, changes in interest rates and the cost of refinancing. A property that appears profitable using a full year's rent may produce a much lower return if it is empty for several weeks or requires significant work.
+      </p>
+
+      <h3 class="text-2xl font-bold text-navy mt-10">Section 24: How mortgage interest tax relief works</h3>
+
+      <p>
+        Section 24 refers to the restriction on finance cost deductions for individual residential landlords. Before the restriction was introduced, qualifying mortgage interest could generally be deducted from rental income when calculating taxable rental profit. Under the current rules, individual landlords generally calculate their property income profit without deducting residential finance costs such as mortgage interest.
+      </p>
+
+      <p>
+        Instead, eligible finance costs are generally taken into account through a basic-rate tax reduction. This is commonly described as a 20% mortgage interest tax credit. It is not the same as deducting the full mortgage interest from rental income, and it can make a substantial difference to landlords who pay higher or additional rates of income tax.
+      </p>
+
+      <p>
+        Consider a simplified example. A landlord receives £15,000 in annual rent and has £2,700 of allowable operating expenses. The resulting property profit before finance costs is £12,300. If annual eligible mortgage interest is £9,375, the landlord does not simply deduct that interest from the £12,300 when calculating taxable property profit under the Section 24 approach.
+      </p>
+
+      <p>
+        Instead, the landlord may receive a tax reduction based on eligible finance costs at the basic rate, subject to statutory restrictions. In this example, 20% of £9,375 is £1,875. The actual reduction can be lower where the applicable tax-liability or income restrictions limit the amount available. Unused finance costs may be carried forward under the relevant rules.
+      </p>
+
+      <p>
+        The effect can be especially important for higher-rate taxpayers. Their rental profit may be included in taxable income at a higher marginal rate, while the finance-cost reduction is generally calculated at the basic rate. This can increase the effective tax burden compared with the former deduction system. The result depends on the landlord's wider income, tax position and eligible finance costs.
+      </p>
+
+      <h3 class="text-2xl font-bold text-navy mt-10">How to use this buy-to-let yield calculator</h3>
+
+      <p>
+        Enter the property's purchase price, your deposit and the monthly rent you expect to receive. Add the annual mortgage interest rate, the letting agent's percentage fee and your estimated annual maintenance and insurance costs. Finally, choose the income tax band that you want to use for the illustration.
+      </p>
+
+      <p>
+        The calculator updates the gross yield, net yield, annual cash flow before tax, estimated tax and post-tax profit as you change the figures. Try different rents, deposits and interest rates to see how sensitive your investment may be to changes in income and borrowing costs.
+      </p>
+
+      <p>
+        Use the results as a starting point for due diligence rather than a guarantee of investment performance. Before purchasing, consider all acquisition costs, including stamp duty, legal fees, surveys and mortgage arrangement fees. You should also account for ongoing compliance, insurance, repairs, possible void periods and the tax rules that apply to your circumstances.
+      </p>
+
+      <p>
+        Tax treatment can differ for jointly owned properties, limited companies and landlords with more complex income. For an accurate calculation, check current HMRC guidance and consider speaking to a qualified tax adviser. A careful assessment of both yield and cash flow can help you compare opportunities and make more informed property investment decisions.
+      </p>
+
+      <!-- FAQ -->
+      <h2 class="text-3xl font-extrabold text-navy mt-14 mb-6">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="space-y-4 not-prose">
+
+        <details class="faq-item border border-slate-200 rounded-xl p-5">
+          <summary class="font-bold text-navy flex justify-between gap-4">
+            What is a good rental yield in the UK?
+            <span class="text-emerald-600">+</span>
+          </summary>
+          <p class="text-slate-600 text-sm leading-relaxed mt-4">
+            There is no single ideal rental yield for every UK property. A yield that looks attractive in one area may be less appealing in another because of differences in property prices, tenant demand, maintenance costs and risk. Compare gross and net yields alongside cash flow, local rental conditions and the quality of the property.
+          </p>
+        </details>
+
+        <details class="faq-item border border-slate-200 rounded-xl p-5">
+          <summary class="font-bold text-navy flex justify-between gap-4">
+            What is the difference between gross and net rental yield?
+            <span class="text-emerald-600">+</span>
+          </summary>
+          <p class="text-slate-600 text-sm leading-relaxed mt-4">
+            Gross rental yield compares annual rent with the property's purchase price before expenses. Net rental yield deducts selected operating costs, such as letting agent fees, maintenance and insurance, before calculating the percentage. Neither figure automatically includes mortgage interest or income tax.
+          </p>
+        </details>
+
+        <details class="faq-item border border-slate-200 rounded-xl p-5">
+          <summary class="font-bold text-navy flex justify-between gap-4">
+            Can landlords still claim mortgage interest tax relief under Section 24?
+            <span class="text-emerald-600">+</span>
+          </summary>
+          <p class="text-slate-600 text-sm leading-relaxed mt-4">
+            Individual residential landlords generally cannot deduct eligible mortgage interest from rental income when calculating taxable property profit. Instead, qualifying finance costs can normally generate a basic-rate tax reduction, subject to restrictions. The rules differ from a straightforward deduction and may require specialist advice for complex circumstances.
+          </p>
+        </details>
+
+        <details class="faq-item border border-slate-200 rounded-xl p-5">
+          <summary class="font-bold text-navy flex justify-between gap-4">
+            Does this calculator include all buy-to-let costs and taxes?
+            <span class="text-emerald-600">+</span>
+          </summary>
+          <p class="text-slate-600 text-sm leading-relaxed mt-4">
+            No. It estimates selected operating costs, interest-only mortgage costs and a simplified Section 24 tax reduction. It does not include every possible expense, tax adjustment, personal allowance, tax-band threshold, void period, capital repayment or acquisition cost. Use it as an initial illustration, not as a substitute for professional financial or tax advice.
+          </p>
+        </details>
+
+      </div>
+    </article>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy text-slate-300 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-3 gap-10">
+
+        <div>
+          <a href="index.html" class="text-2xl font-extrabold text-white tracking-tight">
+            Greenexis Group Ltd <span class="text-emerald-400">UK</span>
+          </a>
+          <p class="text-sm leading-relaxed mt-4 max-w-sm">
+            Free, easy-to-use UK property and mortgage calculators to help you make more informed financial decisions.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-white mb-4">Calculators</h3>
+          <ul class="space-y-3 text-sm">
+            <li><a href="stamp-duty-calculator.html" class="hover:text-emerald-400">Stamp Duty Calculator</a></li>
+            <li><a href="mortgage-overpayment-calculator.html" class="hover:text-emerald-400">Mortgage Overpayment Calculator</a></li>
+            <li><a href="buy-to-let-yield-calculator.html" class="hover:text-emerald-400">Buy-to-Let Yield Calculator</a></li>
+            <li><a href="moving-house-cost-calculator.html" class="hover:text-emerald-400">Moving House Cost Calculator</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-white mb-4">Important Information</h3>
+          <p class="text-sm leading-relaxed">
+            Greenexis Property Tools provides estimates for educational and illustrative purposes only. Calculations are not financial, legal or tax advice. Always check current rules and seek professional advice before making financial decisions.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="border-t border-slate-700 mt-10 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-slate-400">
+        <p>&copy; 2026 Greenexis Property Tools. All rights reserved.</p>
+        <p>Independent calculators. Clearer property decisions.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CALCULATOR JAVASCRIPT -->
+  <script>
+    const fields = [
+      'purchasePrice',
+      'deposit',
+      'monthlyRent',
+      'interestRate',
+      'agentFee',
+      'maintenance',
+      'taxBand'
+    ];
+
+    const defaults = {
+      purchasePrice: 250000,
+      deposit: 62500,
+      monthlyRent: 1250,
+      interestRate: 5,
+      agentFee: 10,
+      maintenance: 1200,
+      taxBand: '0.40'
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    const currency = new Intl.NumberFormat('en-GB', {
+      style: 'currency',
+      currency: 'GBP',
+      maximumFractionDigits: 0
+    });
+
+    const currencyPrecise = new Intl.NumberFormat('en-GB', {
+      style: 'currency',
+      currency: 'GBP',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    const percentage = new Intl.NumberFormat('en-GB', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    function money(value) {
+      return currency.format(value);
+    }
+
+    function preciseMoney(value) {
+      return currencyPrecise.format(value);
+    }
+
+    function showValidation(message) {
+      const element = $('validationMessage');
+      element.textContent = message;
+      element.classList.remove('hidden');
+    }
+
+    function clearValidation() {
+      $('validationMessage').classList.add('hidden');
+      $('validationMessage').textContent = '';
+    }
+
+    function readInputs() {
+      return {
+        purchasePrice: Number($('purchasePrice').value),
+        deposit: Number($('deposit').value),
+        monthlyRent: Number($('monthlyRent').value),
+        interestRate: Number($('interestRate').value),
+        agentFee: Number($('agentFee').value),
+        maintenance: Number($('maintenance').value),
+        taxRate: Number($('taxBand').value)
+      };
+    }
+
+    function validate(data) {
+      if (!Number.isFinite(data.purchasePrice) || data.purchasePrice <= 0) {
+        return 'Enter a property purchase price greater than £0.';
+      }
+
+      if (!Number.isFinite(data.deposit) || data.deposit < 0) {
+        return 'Enter a valid deposit of £0 or more.';
+      }
+
+      if (data.deposit > data.purchasePrice) {
+        return 'Your deposit cannot be greater than the purchase price.';
+      }
+
+      if (!Number.isFinite(data.monthlyRent) || data.monthlyRent < 0) {
+        return 'Enter a valid monthly rental income of £0 or more.';
+      }
+
+      if (!Number.isFinite(data.interestRate) || data.interestRate < 0 || data.interestRate > 100) {
+        return 'Enter an annual mortgage interest rate between 0% and 100%.';
+      }
+
+      if (!Number.isFinite(data.agentFee) || data.agentFee < 0 || data.agentFee > 100) {
+        return 'Enter a letting agent fee between 0% and 100%.';
+      }
+
+      if (!Number.isFinite(data.maintenance) || data.maintenance < 0) {
+        return 'Enter annual maintenance and insurance costs of £0 or more.';
+      }
+
+      if (![0.20, 0.40, 0.45].includes(data.taxRate)) {
+        return 'Select a valid income tax band.';
+      }
+
+      return '';
+    }
+
+    function calculate(data) {
+      const annualRent = data.monthlyRent * 12;
+      const agentCost = annualRent * (data.agentFee / 100);
+      const operatingCosts = agentCost + data.maintenance;
+
+      // Property income profit before residential finance costs.
+      const taxableRentalProfit = Math.max(0, annualRent - operatingCosts);
+
+      // Assumes an interest-only mortgage.
+      const mortgageBalance = data.purchasePrice - data.deposit;
+      const annualMortgageInterest = mortgageBalance * (data.interestRate / 100);
+
+      // Property-level yield excludes financing costs.
+      const grossYield = (annualRent / data.purchasePrice) * 100;
+      const netYield = ((annualRent - operatingCosts) / data.purchasePrice) * 100;
+
+      // Cash flow includes the estimated mortgage interest.
+      const annualCashFlow = annualRent - operatingCosts - annualMortgageInterest;
+
+      // Simplified illustrative Section 24 calculation.
+      const taxBeforeCredit = taxableRentalProfit * data.taxRate;
+      const potentialFinanceCostCredit = annualMortgageInterest * 0.20;
+
+      // Simplified cap: credit cannot exceed the tax calculated on
+      // the property profit in this illustration.
+      const taxCredit = Math.min(potentialFinanceCostCredit, taxBeforeCredit);
+      const estimatedTax = Math.max(0, taxBeforeCredit - taxCredit);
+
+      const postTaxProfit = annualCashFlow - estimatedTax;
+
+      return {
+        annualRent,
+        agentCost,
+        maintenance: data.maintenance,
+        annualMortgageInterest,
+        taxableRentalProfit,
+        grossYield,
+        netYield,
+        annualCashFlow,
+        taxBeforeCredit,
+        taxCredit,
+        estimatedTax,
+        postTaxProfit
+      };
+    }
+
+    function renderResults(result) {
+      $('grossYield').textContent = percentage.format(result.grossYield) + '%';
+      $('netYield').textContent = percentage.format(result.netYield) + '%';
+
+      $('cashFlow').textContent = money(result.annualCashFlow);
+      $('estimatedTax').textContent = money(result.estimatedTax);
+      $('postTaxProfit').textContent = money(result.postTaxProfit);
+
+      $('annualRent').textContent = preciseMoney(result.annualRent);
+      $('agentCost').textContent = '− ' + preciseMoney(result.agentCost);
+      $('maintenanceCost').textContent = '− ' + preciseMoney(result.maintenance);
+      $('mortgageCost').textContent = '− ' + preciseMoney(result.annualMortgageInterest);
+
+      $('breakdownCashFlow').textContent = preciseMoney(result.annualCashFlow);
+      $('taxableProfit').textContent = preciseMoney(result.taxableRentalProfit);
+      $('taxBeforeCredit').textContent = preciseMoney(result.taxBeforeCredit);
+      $('taxCredit').textContent = '− ' + preciseMoney(result.taxCredit);
+      $('breakdownPostTax').textContent = preciseMoney(result.postTaxProfit);
+
+      const profitElements = [
+        $('cashFlow'),
+        $('postTaxProfit'),
+        $('breakdownCashFlow'),
+        $('breakdownPostTax')
+      ];
+
+      profitElements.forEach(element => {
+        element.classList.toggle('text-red-600', Number(element.textContent.replace(/[^0-9.-]/g, '')) < 0);
+        if (element.id === 'postTaxProfit' || element.id === 'breakdownPostTax') {
+          element.classList.toggle('text-emerald-400', result.postTaxProfit >= 0);
+          element.classList.toggle('text-red-400', result.postTaxProfit < 0);
+        }
+      });
+    }
+
+    function updateCalculator() {
+      clearValidation();
+
+      const data = readInputs();
+      const error = validate(data);
+
+      if (error) {
+        showValidation(error);
+        return;
+      }
+
+      const result = calculate(data);
+      renderResults(result);
+    }
+
+    fields.forEach(id => {
+      $(id).addEventListener('input', updateCalculator);
+      $(id).addEventListener('change', updateCalculator);
+    });
+
+    $('resetButton').addEventListener('click', () => {
+      fields.forEach(id => {
+        $(id).value = defaults[id];
+      });
+
+      updateCalculator();
+    });
+
+    // Responsive navigation.
+    $('menuButton').addEventListener('click', () => {
+      const mobileNav = $('mobileNav');
+      const isHidden = mobileNav.classList.contains('hidden');
+
+      mobileNav.classList.toggle('hidden', !isHidden);
+      mobileNav.classList.toggle('flex', isHidden);
+
+      $('menuButton').setAttribute('aria-expanded', String(isHidden));
+    });
+
+    updateCalculator();
+  </script>
+
+  <!-- FAQ PAGE STRUCTURED DATA -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is a good rental yield in the UK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "There is no single ideal rental yield for every UK property. A yield that looks attractive in one area may be less appealing in another because of differences in property prices, tenant demand, maintenance costs and risk. Compare gross and net yields alongside cash flow, local rental conditions and the quality of the property."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between gross and net rental yield?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Gross rental yield compares annual rent with the property's purchase price before expenses. Net rental yield deducts selected operating costs, such as letting agent fees, maintenance and insurance, before calculating the percentage. Neither figure automatically includes mortgage interest or income tax."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can landlords still claim mortgage interest tax relief under Section 24?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Individual residential landlords generally cannot deduct eligible mortgage interest from rental income when calculating taxable property profit. Instead, qualifying finance costs can normally generate a basic-rate tax reduction, subject to restrictions. The rules differ from a straightforward deduction and may require specialist advice for complex circumstances."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this calculator include all buy-to-let costs and taxes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It estimates selected operating costs, interest-only mortgage costs and a simplified Section 24 tax reduction. It does not include every possible expense, tax adjustment, personal allowance, tax-band threshold, void period, capital repayment or acquisition cost. Use it as an initial illustration, not as a substitute for professional financial or tax advice."
+        }
+      }
+    ]
+  }
+  </script>
+
+</body>
+</html>
+© 2026 Greenexis Group Ltd. All rights reserved.

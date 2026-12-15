@@ -1,0 +1,2265 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mortgage Overpayment Calculator 2026/27 | Greenexis Property Tools</title>
+
+    <meta name="description" content="Use our free UK mortgage overpayment calculator to discover how much interest you could save and how much sooner you could pay off your mortgage.">
+
+    <meta name="keywords" content="mortgage overpayment calculator UK, mortgage interest savings calculator, mortgage early repayment calculator, 10% mortgage overpayment allowance, mortgage term reduction">
+
+    <meta name="author" content="Greenexis Property Tools">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0F172A">
+
+    <link rel="canonical" href="https://www.homemathuk.co.uk/mortgage-overpayment-calculator.html">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0F172A',
+                        emerald: '#059669',
+                        emeraldLight: '#ECFDF5'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        }
+
+        .nav-link {
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #059669;
+        }
+
+        input:focus {
+            outline: 2px solid #059669;
+            outline-offset: 2px;
+        }
+
+        .result-card {
+            transition: all 0.2s ease;
+        }
+
+        .interest-track {
+            width: 100%;
+            height: 20px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .interest-fill {
+            height: 100%;
+            width: 100%;
+            background: #059669;
+            border-radius: 999px;
+            transition: width 0.5s ease;
+        }
+
+        .comparison-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 14px;
+        }
+
+        .breakdown-table th,
+        .breakdown-table td {
+            padding: 13px 12px;
+            text-align: left;
+        }
+
+        .breakdown-table tbody tr {
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .breakdown-table tbody tr:last-child {
+            border-bottom: none;
+        }
+    </style>
+
+    <!-- FAQ SCHEMA MARKUP -->
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How do mortgage overpayments work in the UK?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Mortgage overpayments are additional payments made on top of your contractual monthly mortgage repayment. They reduce your outstanding mortgage balance, meaning less interest may accumulate over time. Regular monthly payments and one-off lump sums can both help reduce your mortgage term."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I overpay 10% of my mortgage each year without an early repayment charge?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Many UK fixed-rate mortgage products offer an annual overpayment allowance of up to 10% of the outstanding mortgage balance without an early repayment charge. However, this is not universal. Your lender and mortgage product determine the allowance, calculation method and any applicable charges."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does overpaying my mortgage reduce my monthly payments or mortgage term?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Overpayments can reduce the outstanding mortgage balance and potentially shorten the mortgage term if you maintain your original contractual repayment. Some lenders instead recalculate your monthly repayment, so check how your lender applies overpayments."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is it worth making mortgage overpayments?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Mortgage overpayments can reduce total interest and help you become mortgage-free sooner. Whether they are worthwhile depends on your mortgage rate, savings alternatives, emergency fund, other debts, lender restrictions and any early repayment charges."
+                }
+            }
+        ]
+    }
+    </script>
+
+</head>
+
+<body class="bg-white text-slate-700 antialiased">
+
+    <!-- HEADER -->
+
+    <header class="bg-navy text-white shadow-lg">
+
+        <nav class="max-w-7xl mx-auto px-6 py-5">
+
+            <div class="flex flex-wrap items-center justify-between gap-4">
+
+                <a href="index.html"
+                   class="text-2xl font-extrabold tracking-tight">
+                    HomeMath <span class="text-emerald-400">UK</span>
+                </a>
+
+                <button
+                    id="menu-toggle"
+                    class="md:hidden text-white text-2xl"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="mobile-menu">
+                    ☰
+                </button>
+
+                <div class="hidden md:flex flex-wrap items-center gap-6 text-sm font-medium">
+
+                    <a href="index.html" class="nav-link">
+                        Home
+                    </a>
+
+                    <a href="stamp-duty-calculator.html" class="nav-link">
+                        Stamp Duty
+                    </a>
+
+                    <a href="mortgage-overpayment-calculator.html" class="text-emerald-400">
+                        Mortgage Overpayment
+                    </a>
+
+                    <a href="buy-to-let-yield-calculator.html" class="nav-link">
+                        Buy-to-Let Yield
+                    </a>
+
+                    <a href="moving-house-cost-calculator.html" class="nav-link">
+                        Moving Costs
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- MOBILE NAVIGATION -->
+
+            <div id="mobile-menu"
+                 class="hidden md:hidden flex-col gap-4 pt-6 text-sm font-medium">
+
+                <a href="index.html" class="nav-link">
+                    Home
+                </a>
+
+                <a href="stamp-duty-calculator.html" class="nav-link">
+                    Stamp Duty Calculator
+                </a>
+
+                <a href="mortgage-overpayment-calculator.html" class="text-emerald-400">
+                    Mortgage Overpayment Calculator
+                </a>
+
+                <a href="buy-to-let-yield-calculator.html" class="nav-link">
+                    Buy-to-Let Yield Calculator
+                </a>
+
+                <a href="moving-house-cost-calculator.html" class="nav-link">
+                    Moving House Cost Calculator
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="bg-slate-50 border-b border-slate-100">
+
+            <div class="max-w-7xl mx-auto px-6 py-14 md:py-20">
+
+                <div class="max-w-3xl mx-auto text-center">
+
+                    <span class="inline-flex items-center gap-2 bg-emeraldLight text-emerald-700 px-4 py-2 rounded-full text-sm font-semibold mb-6">
+
+                        <span class="w-2 h-2 bg-emerald rounded-full"></span>
+
+                        Free UK Mortgage Calculator
+
+                    </span>
+
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-navy leading-tight mb-6">
+
+                        Mortgage Overpayment Calculator
+
+                    </h1>
+
+                    <p class="text-lg text-slate-600 leading-relaxed mb-6">
+
+                        Discover how much interest you could save
+                        by overpaying your UK mortgage. Calculate
+                        the impact of regular monthly payments
+                        and one-off lump sums, and find out how
+                        much sooner you could become mortgage-free.
+
+                    </p>
+
+                    <p class="text-sm text-slate-500">
+
+                        Free calculations. Instant results.
+                        No registration required.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALCULATOR -->
+
+        <section class="py-14 md:py-20">
+
+            <div class="max-w-5xl mx-auto px-6">
+
+                <div class="bg-white border border-slate-200 rounded-2xl shadow-lg overflow-hidden">
+
+                    <!-- HEADER -->
+
+                    <div class="bg-navy px-7 py-7 md:px-10">
+
+                        <h2 class="text-2xl font-bold text-white">
+
+                            Calculate Your Mortgage Savings
+
+                        </h2>
+
+                        <p class="text-slate-300 text-sm mt-2">
+
+                            Enter your mortgage details to see
+                            how additional repayments could
+                            reduce your interest and mortgage term.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- INPUTS -->
+
+                    <div class="p-7 md:p-10">
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+
+
+                            <!-- MORTGAGE BALANCE -->
+
+                            <div>
+
+                                <label for="mortgage-balance"
+                                       class="block text-sm font-semibold text-navy mb-3">
+
+                                    Current Mortgage Balance (£)
+
+                                </label>
+
+                                <div class="relative">
+
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 font-semibold">
+                                        £
+                                    </span>
+
+                                    <input
+                                        type="number"
+                                        id="mortgage-balance"
+                                        min="1"
+                                        max="100000000"
+                                        step="1000"
+                                        value="200000"
+                                        class="w-full border border-slate-300 rounded-lg py-4 pl-9 pr-4 text-navy font-semibold text-lg"
+                                        placeholder="200000">
+
+                                </div>
+
+                                <p class="text-xs text-slate-500 mt-2">
+
+                                    Your outstanding mortgage debt.
+
+                                </p>
+
+                            </div>
+
+
+                            <!-- INTEREST RATE -->
+
+                            <div>
+
+                                <label for="interest-rate"
+                                       class="block text-sm font-semibold text-navy mb-3">
+
+                                    Annual Interest Rate (%)
+
+                                </label>
+
+                                <div class="relative">
+
+                                    <input
+                                        type="number"
+                                        id="interest-rate"
+                                        min="0"
+                                        max="30"
+                                        step="0.01"
+                                        value="4.5"
+                                        class="w-full border border-slate-300 rounded-lg py-4 px-4 pr-10 text-navy font-semibold text-lg"
+                                        placeholder="4.5">
+
+                                    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 font-semibold">
+                                        %
+                                    </span>
+
+                                </div>
+
+                                <p class="text-xs text-slate-500 mt-2">
+
+                                    Your current annual mortgage interest rate.
+
+                                </p>
+
+                            </div>
+
+
+                            <!-- REMAINING TERM -->
+
+                            <div>
+
+                                <label for="remaining-term"
+                                       class="block text-sm font-semibold text-navy mb-3">
+
+                                    Remaining Term (Years)
+
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="remaining-term"
+                                    min="1"
+                                    max="50"
+                                    step="1"
+                                    value="25"
+                                    class="w-full border border-slate-300 rounded-lg py-4 px-4 text-navy font-semibold text-lg"
+                                    placeholder="25">
+
+                                <p class="text-xs text-slate-500 mt-2">
+
+                                    Number of whole years remaining on your mortgage.
+
+                                </p>
+
+                            </div>
+
+
+                            <!-- MONTHLY OVERPAYMENT -->
+
+                            <div>
+
+                                <label for="monthly-overpayment"
+                                       class="block text-sm font-semibold text-navy mb-3">
+
+                                    Regular Monthly Overpayment (£)
+
+                                </label>
+
+                                <div class="relative">
+
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 font-semibold">
+                                        £
+                                    </span>
+
+                                    <input
+                                        type="number"
+                                        id="monthly-overpayment"
+                                        min="0"
+                                        max="100000000"
+                                        step="10"
+                                        value="200"
+                                        class="w-full border border-slate-300 rounded-lg py-4 pl-9 pr-4 text-navy font-semibold text-lg"
+                                        placeholder="200">
+
+                                </div>
+
+                                <p class="text-xs text-slate-500 mt-2">
+
+                                    Extra amount you plan to pay every month.
+
+                                </p>
+
+                            </div>
+
+
+                            <!-- LUMP SUM -->
+
+                            <div class="md:col-span-2">
+
+                                <label for="lump-sum"
+                                       class="block text-sm font-semibold text-navy mb-3">
+
+                                    Optional One-Off Lump Sum Overpayment (£)
+
+                                </label>
+
+                                <div class="relative">
+
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 font-semibold">
+                                        £
+                                    </span>
+
+                                    <input
+                                        type="number"
+                                        id="lump-sum"
+                                        min="0"
+                                        max="100000000"
+                                        step="1000"
+                                        value="5000"
+                                        class="w-full border border-slate-300 rounded-lg py-4 pl-9 pr-4 text-navy font-semibold text-lg"
+                                        placeholder="5000">
+
+                                </div>
+
+                                <p class="text-xs text-slate-500 mt-2">
+
+                                    A single additional payment assumed to be made immediately.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- INPUT ERROR -->
+
+                        <div id="input-error"
+                             class="hidden mt-7 bg-red-50 border border-red-200 rounded-xl p-4 text-sm text-red-700"
+                             role="alert"
+                             aria-live="polite">
+
+                        </div>
+
+
+                        <!-- RESULTS -->
+
+                        <div class="mt-10">
+
+                            <h3 class="text-xl font-bold text-navy mb-5">
+
+                                Your Mortgage Overpayment Results
+
+                            </h3>
+
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+
+                                <!-- STANDARD PAYMENT -->
+
+                                <div class="result-card bg-slate-50 border border-slate-200 rounded-xl p-6">
+
+                                    <p class="text-sm font-semibold text-slate-500 mb-2">
+
+                                        Standard Monthly Payment
+
+                                    </p>
+
+                                    <p id="standard-payment"
+                                       class="text-3xl font-extrabold text-navy">
+
+                                        £1,111.66
+
+                                    </p>
+
+                                    <p class="text-xs text-slate-500 mt-2">
+
+                                        Your estimated contractual monthly repayment.
+
+                                    </p>
+
+                                </div>
+
+
+                                <!-- NEW PAYMENT -->
+
+                                <div class="result-card bg-emeraldLight border border-emerald-100 rounded-xl p-6">
+
+                                    <p class="text-sm font-semibold text-emerald-800 mb-2">
+
+                                        New Monthly Payment
+
+                                    </p>
+
+                                    <p id="new-payment"
+                                       class="text-3xl font-extrabold text-emerald">
+
+                                        £1,311.66
+
+                                    </p>
+
+                                    <p class="text-xs text-emerald-800 mt-2">
+
+                                        Standard repayment plus monthly overpayment.
+
+                                    </p>
+
+                                </div>
+
+
+                                <!-- INTEREST SAVED -->
+
+                                <div class="result-card bg-emeraldLight border border-emerald-100 rounded-xl p-6">
+
+                                    <p class="text-sm font-semibold text-emerald-800 mb-2">
+
+                                        Total Interest Saved
+
+                                    </p>
+
+                                    <p id="interest-saved"
+                                       class="text-3xl font-extrabold text-emerald">
+
+                                        £0.00
+
+                                    </p>
+
+                                    <p class="text-xs text-emerald-800 mt-2">
+
+                                        Estimated reduction in total mortgage interest.
+
+                                    </p>
+
+                                </div>
+
+
+                                <!-- TIME SAVED -->
+
+                                <div class="result-card bg-slate-50 border border-slate-200 rounded-xl p-6">
+
+                                    <p class="text-sm font-semibold text-slate-500 mb-2">
+
+                                        Time Saved
+
+                                    </p>
+
+                                    <p id="time-saved"
+                                       class="text-3xl font-extrabold text-navy">
+
+                                        0 Years, 0 Months
+
+                                    </p>
+
+                                    <p class="text-xs text-slate-500 mt-2">
+
+                                        How much sooner you could repay your mortgage.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- INTEREST COMPARISON -->
+
+                        <div class="mt-10 bg-white border border-slate-200 rounded-xl p-6">
+
+                            <h3 class="text-xl font-bold text-navy mb-6">
+
+                                Original vs New Mortgage Interest
+
+                            </h3>
+
+
+                            <div class="mb-7">
+
+                                <div class="comparison-row mb-3">
+
+                                    <span class="font-semibold text-slate-700">
+
+                                        Original Total Interest
+
+                                    </span>
+
+                                    <span id="original-interest"
+                                          class="font-bold text-navy">
+
+                                        £0.00
+
+                                    </span>
+
+                                </div>
+
+                                <div class="interest-track">
+
+                                    <div class="interest-fill"
+                                         id="original-interest-bar">
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="mb-7">
+
+                                <div class="comparison-row mb-3">
+
+                                    <span class="font-semibold text-slate-700">
+
+                                        New Total Interest
+
+                                    </span>
+
+                                    <span id="new-interest"
+                                          class="font-bold text-emerald">
+
+                                        £0.00
+
+                                    </span>
+
+                                </div>
+
+                                <div class="interest-track">
+
+                                    <div class="interest-fill"
+                                         id="new-interest-bar">
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="bg-emeraldLight rounded-lg p-4">
+
+                                <p class="text-sm text-emerald-800">
+
+                                    <strong>Potential interest reduction:</strong>
+
+                                    <span id="interest-reduction-percentage"
+                                          class="font-bold">
+
+                                        0%
+
+                                    </span>
+
+                                    of your original total mortgage interest.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SUMMARY -->
+
+                        <div class="mt-8 bg-slate-50 border border-slate-200 rounded-xl p-6">
+
+                            <h3 class="text-lg font-bold text-navy mb-4">
+
+                                Mortgage Repayment Summary
+
+                            </h3>
+
+                            <div class="space-y-4">
+
+                                <div class="flex justify-between gap-4 text-sm">
+
+                                    <span class="text-slate-600">
+
+                                        Original mortgage term
+
+                                    </span>
+
+                                    <strong id="original-term" class="text-navy text-right">
+
+                                        25 years
+
+                                    </strong>
+
+                                </div>
+
+                                <div class="flex justify-between gap-4 text-sm">
+
+                                    <span class="text-slate-600">
+
+                                        New estimated mortgage term
+
+                                    </span>
+
+                                    <strong id="new-term" class="text-emerald text-right">
+
+                                        0 years
+
+                                    </strong>
+
+                                </div>
+
+                                <div class="flex justify-between gap-4 text-sm">
+
+                                    <span class="text-slate-600">
+
+                                        Original total interest
+
+                                    </span>
+
+                                    <strong id="summary-original-interest" class="text-navy text-right">
+
+                                        £0.00
+
+                                    </strong>
+
+                                </div>
+
+                                <div class="flex justify-between gap-4 text-sm">
+
+                                    <span class="text-slate-600">
+
+                                        New total interest
+
+                                    </span>
+
+                                    <strong id="summary-new-interest" class="text-navy text-right">
+
+                                        £0.00
+
+                                    </strong>
+
+                                </div>
+
+                                <div class="flex justify-between gap-4 text-sm border-t border-slate-200 pt-4">
+
+                                    <span class="text-slate-600">
+
+                                        Total interest saved
+
+                                    </span>
+
+                                    <strong id="summary-saved" class="text-emerald text-right">
+
+                                        £0.00
+
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CALCULATOR DISCLAIMER -->
+
+                        <div class="mt-8 bg-slate-50 rounded-xl p-5 border border-slate-200">
+
+                            <p class="text-sm text-slate-600 leading-relaxed">
+
+                                <strong class="text-navy">Calculation assumptions:</strong>
+
+                                This calculator assumes a capital repayment
+                                mortgage, a constant interest rate, monthly
+                                interest calculations and no early repayment
+                                charges. Your lump sum is applied immediately
+                                and regular overpayments begin with the first
+                                monthly repayment. Your contractual repayment
+                                remains unchanged so overpayments reduce
+                                the mortgage term. Actual lender calculations
+                                may differ.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEO EDUCATIONAL CONTENT -->
+
+        <section class="bg-slate-50 border-y border-slate-100 py-16 md:py-20">
+
+            <div class="max-w-4xl mx-auto px-6">
+
+                <h2 class="text-3xl font-bold text-navy mb-6">
+
+                    Mortgage Overpayments Explained: A UK Homeowner's Guide
+
+                </h2>
+
+                <p class="text-slate-600 leading-relaxed mb-6">
+
+                    Paying off your mortgage is a major financial goal
+                    for many UK homeowners. While your normal monthly
+                    repayments gradually reduce your outstanding
+                    mortgage balance, making additional payments
+                    could help you become mortgage-free sooner.
+                    Mortgage overpayments can also reduce the total
+                    interest you pay throughout your mortgage.
+                    Understanding how overpayments work, the potential
+                    benefits and any restrictions imposed by your
+                    mortgage lender can help you make informed
+                    decisions about your finances.
+
+                </p>
+
+
+                <!-- SECTION 1 -->
+
+                <h3 class="text-xl font-bold text-navy mb-3">
+
+                    1. What Are Mortgage Overpayments?
+
+                </h3>
+
+                <p class="text-slate-600 leading-relaxed mb-5">
+
+                    A mortgage overpayment is an additional payment
+                    made on top of your normal contractual mortgage
+                    repayment. Rather than simply paying the amount
+                    required by your lender each month, you contribute
+                    extra money towards reducing your outstanding
+                    mortgage debt.
+
+                    There are two common approaches: regular monthly
+                    overpayments and one-off lump sum overpayments.
+
+                </p>
+
+                <p class="text-slate-600 leading-relaxed mb-5">
+
+                    Regular overpayments involve increasing the amount
+                    you pay every month. For example, if your normal
+                    mortgage repayment is £1,000 and you decide to
+                    overpay by £150, your total monthly payment
+                    becomes £1,150.
+
+                    A lump sum overpayment involves making a single
+                    additional payment, perhaps using savings,
+                    a work bonus or an inheritance. Both approaches
+                    can reduce the outstanding mortgage balance.
+
+                </p>
+
+                <p class="text-slate-600 leading-relaxed mb-6">
+
+                    Most repayment mortgages calculate interest
+                    based on the outstanding balance. Reducing
+                    that balance means less interest may accumulate
+                    in future months. Over time, this can produce
+                    substantial savings, particularly when
+                    overpayments are made early in the mortgage term.
+
+                </p>
+
+
+                <!-- SECTION 2 -->
+
+                <h3 class="text-xl font-bold text-navy mb-3">
+
+                    2. How Do Mortgage Overpayments Reduce Interest?
+
+                </h3>
+
+                <p class="text-slate-600 leading-relaxed mb-5">
+
+                    Mortgage interest is generally calculated using
+                    your outstanding mortgage balance and applicable
+                    interest rate. With a repayment mortgage,
+                    your monthly payment normally covers both
+                    interest and some of the original capital borrowed.
+
+                    As your mortgage balance decreases, the amount
+                    of interest charged also generally decreases.
+
+                </p>
+
+                <p class="text-slate-600 leading-relaxed mb-5">
+
+                    Making additional payments accelerates this
+                    process. If you pay more towards the capital,
+                    less debt remains outstanding to generate
+                    future interest.
+
+                    For example, imagine you have a £200,000
+                    repayment mortgage with a 4.5% interest rate
+                    and 25 years remaining. Adding £200 to your
+                    monthly repayment could significantly reduce
+                    the amount of interest paid over the mortgage's
+                    lifetime, assuming the interest rate remains
+                    unchanged.
+
+                </p>
+
+                <p class="text-slate-600 leading-relaxed mb-6">
+
+                    Overpayments can also shorten your mortgage
+                    term. If you maintain your original contractual
+                    monthly payment after making an additional
+                    repayment, more of each future payment can
+                    go towards reducing the remaining capital.
+                    This can mean becoming mortgage-free years
+                    earlier than originally planned.
+
+                </p>
+
+
+                <!-- SECTION 3 -->
+
+                <h3 class="text-xl font-bold text-navy mb-3">
+
+                    3. Understanding the 10% Annual Mortgage Overpayment Allowance
+
+                </h3>
+
+                <p class="text-slate-600 leading-relaxed mb-5">
+
+                    One important consideration for UK homeowners
+                    is the annual mortgage overpayment allowance.
+                    Many fixed-rate mortgage products allow borrowers
+                    to overpay up to 10% of their outstanding
+                    mortgage balance each year without incurring
+                    an Early Repayment Charge (ERC).
+
+                    This allowance is particularly important if
+                    you want to make substantial additional
+                    repayments while still benefiting from a
+                    fixed mortgage interest rate.
+
+                </p>
+
+                <p class="text-slate-600 leading-relaxed mb-5">
+
+                    For example, if your lender offers a 10%
+                    annual overpayment allowance based on an
+                    eligible outstanding balance of £200,000,
+                    you may be able to overpay £20,000 during
+                    the relevant allowance period without
+                    triggering an ERC.
+
+                    The allowance may cover both regular monthly
+                    overpayments and one-off lump sums combined.
+
+                </p>
+
+                <p class="text-slate-600 leading-relaxed mb-5">
+
+                    However, it is important to understand that
+                    a 10% allowance is common rather than universal.
+                    Some lenders offer different allowances,
+                    while others have no ERC on certain mortgage
+                    products. The calculation method also varies:
+                    some use the balance at the start of the
+                    calendar year, while others use the balance
+                    at the beginning of the mortgage account
+                    or fixed-rate period.
+
+                </p>
+
+                <p class="text-slate-600 leading-relaxed mb-6">
+
+                    If you exceed your permitted allowance,
+                    your lender may charge an Early Repayment
+                    Charge on the excess amount. The charge
+                    depends on your mortgage agreement and
+                    may be a percentage of the amount repaid
+                    early. Before making a large overpayment,
+                    check your mortgage offer, annual statement
+                    or lender's online account for the exact
+                    allowance and applicable ERC conditions.
+
+                </p>
+
+
+                <!-- SECTION 4 -->
+
+                <h3 class="text-xl font-bold text-navy mb-3">
+
+                    4. What Is an Early Repayment Charge (ERC)?
+
+                </h3>
+
+                <p class="text-slate-600 leading-relaxed mb-5">
+
+                    An Early Repayment Charge is a fee that
+                    some mortgage lenders apply when borrowers
+                    repay more than their permitted amount
+                    during a period when ERC restrictions apply.
+
+                    ERCs are particularly common with fixed-rate
+                    mortgages. A lender may allow a certain
+                    amount of additional repayment each year
+                    without a penalty, but charge a fee if
+                    you exceed that allowance.
+
+                </p>
+
+                <p class="text-slate-600 leading-relaxed mb-5">
+
+                    The size of an ERC depends on your mortgage
+                    product. It may be calculated as a percentage
+                    of the amount repaid above your allowance,
+                    and the percentage can change during the
+                    fixed-rate period.
+
+                    For example, if you exceed your permitted
+                    allowance by £5,000 and your applicable
+                    ERC is 3%, the charge would be £150.
+
+                </p>
+
+                <p class="text-slate-600 leading-relaxed mb-6">
+
+                    Some tracker and standard variable rate
+                    mortgages permit unlimited overpayments
+                    without an ERC, although this depends on
+                    the lender and product terms. Never assume
+                    that you can make unlimited payments without
+                    checking your mortgage agreement first.
+
+                </p>
+
+
+                <!-- SECTION 5 -->
+
+                <h3 class="text-xl font-bold text-navy mb-3">
+
+                    5. Is Overpaying Your Mortgage Always a Good Idea?
+
+                </h3>
+
+                <p class="text-slate-600 leading-relaxed mb-5">
+
+                    Mortgage overpayments can offer valuable
+                    financial benefits, but they are not
+                    automatically the best option for everyone.
+
+                    Reducing mortgage debt can provide savings
+                    through lower future interest payments.
+                    It may also improve your loan-to-value ratio,
+                    potentially giving you access to different
+                    mortgage products when you remortgage.
+
+                </p>
+
+                <p class="text-slate-600 leading-relaxed mb-5">
+
+                    However, paying additional money into your
+                    mortgage reduces the cash you have available.
+                    Unlike money held in an accessible savings
+                    account, mortgage overpayments are generally
+                    difficult to withdraw again.
+
+                    It is sensible to consider maintaining an
+                    emergency savings fund and addressing
+                    expensive unsecured debts before committing
+                    additional money to your mortgage.
+
+                </p>
+
+                <p class="text-slate-600 leading-relaxed mb-6">
+
+                    You should also compare the effective
+                    interest savings from overpaying with
+                    alternative uses for your money, taking
+                    account of tax, accessibility and risk.
+                    Your personal financial circumstances
+                    and mortgage conditions should guide
+                    the decision.
+
+                </p>
+
+
+                <!-- SECTION 6 -->
+
+                <h3 class="text-xl font-bold text-navy mb-3">
+
+                    6. How to Use Our Mortgage Overpayment Calculator
+
+                </h3>
+
+                <p class="text-slate-600 leading-relaxed mb-5">
+
+                    The Greenexis Property Tools Mortgage Overpayment Calculator
+                    makes it straightforward to estimate the
+                    potential benefits of paying extra towards
+                    your mortgage.
+
+                    Start by entering your outstanding mortgage
+                    balance, current annual interest rate
+                    and remaining mortgage term. Next, enter
+                    the amount you would like to overpay
+                    every month. You can also include an
+                    optional one-off lump sum payment.
+
+                </p>
+
+                <p class="text-slate-600 leading-relaxed mb-5">
+
+                    The calculator estimates your original
+                    monthly repayment and compares the total
+                    interest payable with and without your
+                    additional payments. You will also see
+                    your estimated interest savings and
+                    the time you could remove from your
+                    original mortgage term.
+
+                </p>
+
+                <p class="text-slate-600 leading-relaxed">
+
+                    Results are illustrations rather than
+                    guaranteed lender quotations. The
+                    calculator assumes a constant interest
+                    rate and does not include lender-specific
+                    ERCs, fees or changes to your mortgage
+                    agreement. Always check your lender's
+                    conditions before making additional
+                    mortgage repayments.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FAQ -->
+
+        <section class="py-16 md:py-20">
+
+            <div class="max-w-4xl mx-auto px-6">
+
+                <div class="text-center mb-12">
+
+                    <span class="text-emerald font-semibold text-sm uppercase tracking-wider">
+
+                        Common Questions
+
+                    </span>
+
+                    <h2 class="text-3xl font-bold text-navy mt-3 mb-4">
+
+                        Mortgage Overpayment FAQs
+
+                    </h2>
+
+                    <p class="text-slate-600">
+
+                        Answers to common UK mortgage overpayment questions.
+
+                    </p>
+
+                </div>
+
+
+                <div class="space-y-5">
+
+
+                    <!-- FAQ 1 -->
+
+                    <div class="border border-slate-200 rounded-xl p-6">
+
+                        <h3 class="text-lg font-bold text-navy mb-3">
+
+                            1. How do mortgage overpayments work in the UK?
+
+                        </h3>
+
+                        <p class="text-slate-600 text-sm leading-relaxed">
+
+                            Mortgage overpayments are additional
+                            payments made on top of your normal
+                            monthly mortgage repayment. They reduce
+                            your outstanding mortgage balance,
+                            meaning less interest may accumulate
+                            over time. Regular monthly payments
+                            and one-off lump sums can both help
+                            reduce your mortgage term.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- FAQ 2 -->
+
+                    <div class="border border-slate-200 rounded-xl p-6">
+
+                        <h3 class="text-lg font-bold text-navy mb-3">
+
+                            2. Can I overpay 10% of my mortgage each year without an early repayment charge?
+
+                        </h3>
+
+                        <p class="text-slate-600 text-sm leading-relaxed">
+
+                            Many UK fixed-rate mortgage products
+                            offer an annual overpayment allowance
+                            of up to 10% of the outstanding
+                            mortgage balance without an ERC.
+                            However, this is not universal.
+                            Your lender and mortgage product
+                            determine the allowance, calculation
+                            method and any applicable charges.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- FAQ 3 -->
+
+                    <div class="border border-slate-200 rounded-xl p-6">
+
+                        <h3 class="text-lg font-bold text-navy mb-3">
+
+                            3. Does overpaying my mortgage reduce my monthly payments or mortgage term?
+
+                        </h3>
+
+                        <p class="text-slate-600 text-sm leading-relaxed">
+
+                            Overpayments can reduce your outstanding
+                            mortgage balance and potentially shorten
+                            your mortgage term if you maintain your
+                            original contractual repayment.
+                            Some lenders instead recalculate your
+                            monthly repayment, so check how your
+                            lender applies overpayments.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- FAQ 4 -->
+
+                    <div class="border border-slate-200 rounded-xl p-6">
+
+                        <h3 class="text-lg font-bold text-navy mb-3">
+
+                            4. Is it worth making mortgage overpayments?
+
+                        </h3>
+
+                        <p class="text-slate-600 text-sm leading-relaxed">
+
+                            Mortgage overpayments can reduce
+                            total interest and help you become
+                            mortgage-free sooner. Whether they
+                            are worthwhile depends on your
+                            mortgage rate, savings alternatives,
+                            emergency fund, other debts,
+                            lender restrictions and any
+                            early repayment charges.
+
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="bg-navy text-slate-300">
+
+        <div class="max-w-7xl mx-auto px-6 pt-14 pb-8">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 mb-12">
+
+
+                <!-- BRAND -->
+
+                <div>
+
+                    <a href="index.html"
+                       class="text-2xl font-extrabold text-white">
+
+                        HomeMath <span class="text-emerald-400">UK</span>
+
+                    </a>
+
+                    <p class="text-sm text-slate-400 mt-5 leading-relaxed max-w-sm">
+
+                        Helping UK homeowners, buyers and property
+                        investors make more informed property decisions
+                        through simple, free financial calculators.
+
+                    </p>
+
+                </div>
+
+
+                <!-- TOOLS -->
+
+                <div>
+
+                    <h3 class="text-white font-bold text-lg mb-5">
+
+                        Our Calculators
+
+                    </h3>
+
+                    <ul class="space-y-3 text-sm">
+
+                        <li>
+                            <a href="stamp-duty-calculator.html"
+                               class="hover:text-emerald-400 transition">
+                                Stamp Duty Calculator
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="mortgage-overpayment-calculator.html"
+                               class="hover:text-emerald-400 transition">
+                                Mortgage Overpayment Calculator
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="buy-to-let-yield-calculator.html"
+                               class="hover:text-emerald-400 transition">
+                                Buy-to-Let Yield Calculator
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="moving-house-cost-calculator.html"
+                               class="hover:text-emerald-400 transition">
+                                Moving House Cost Calculator
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- INFORMATION -->
+
+                <div>
+
+                    <h3 class="text-white font-bold text-lg mb-5">
+
+                        Greenexis Property Tools
+
+                    </h3>
+
+                    <ul class="space-y-3 text-sm">
+
+                        <li>
+                            <a href="index.html"
+                               class="hover:text-emerald-400 transition">
+                                Home
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="index.html#calculators"
+                               class="hover:text-emerald-400 transition">
+                                All Calculators
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- DISCLAIMER -->
+
+            <div class="border-t border-slate-700 pt-8 mb-8">
+
+                <h3 class="text-white font-semibold mb-3">
+
+                    Important Disclaimer
+
+                </h3>
+
+                <p class="text-xs text-slate-400 leading-relaxed">
+
+                    Greenexis Property Tools calculators provide informational
+                    estimates only. Results are based on the information
+                    entered by users and should not be considered
+                    definitive financial, tax, legal or mortgage advice.
+                    Calculations may not reflect every individual
+                    circumstance, applicable exemption, lender policy
+                    or legislative change. Tax rules and thresholds
+                    can change, so always verify relevant figures with
+                    HMRC or an appropriately qualified professional
+                    before making financial decisions. Greenexis Property Tools
+                    does not provide regulated financial advice.
+
+                </p>
+
+            </div>
+
+
+            <!-- COPYRIGHT -->
+
+            <div class="border-t border-slate-700 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+
+                <p class="text-xs text-slate-500">
+
+                    © <span id="current-year">2026</span> Greenexis Property Tools.
+                    All rights reserved.
+
+                </p>
+
+                <p class="text-xs text-slate-500">
+
+                    Free UK Property & Mortgage Calculators
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- VANILLA JAVASCRIPT -->
+
+    <script>
+
+        // =========================================
+        // MOBILE NAVIGATION
+        // =========================================
+
+        const menuToggle =
+            document.getElementById('menu-toggle');
+
+        const mobileMenu =
+            document.getElementById('mobile-menu');
+
+        menuToggle.addEventListener('click', () => {
+
+            const isExpanded =
+                menuToggle.getAttribute('aria-expanded') === 'true';
+
+            menuToggle.setAttribute(
+                'aria-expanded',
+                String(!isExpanded)
+            );
+
+            mobileMenu.classList.toggle('hidden');
+
+            mobileMenu.classList.toggle('flex');
+
+        });
+
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+
+            link.addEventListener('click', () => {
+
+                mobileMenu.classList.add('hidden');
+
+                mobileMenu.classList.remove('flex');
+
+                menuToggle.setAttribute('aria-expanded', 'false');
+
+            });
+
+        });
+
+
+        // =========================================
+        // COPYRIGHT YEAR
+        // =========================================
+
+        document.getElementById('current-year').textContent =
+            new Date().getFullYear();
+
+
+        // =========================================
+        // INPUT ELEMENTS
+        // =========================================
+
+        const balanceInput =
+            document.getElementById('mortgage-balance');
+
+        const rateInput =
+            document.getElementById('interest-rate');
+
+        const termInput =
+            document.getElementById('remaining-term');
+
+        const monthlyOverpaymentInput =
+            document.getElementById('monthly-overpayment');
+
+        const lumpSumInput =
+            document.getElementById('lump-sum');
+
+
+        // =========================================
+        // OUTPUT ELEMENTS
+        // =========================================
+
+        const standardPaymentOutput =
+            document.getElementById('standard-payment');
+
+        const newPaymentOutput =
+            document.getElementById('new-payment');
+
+        const interestSavedOutput =
+            document.getElementById('interest-saved');
+
+        const timeSavedOutput =
+            document.getElementById('time-saved');
+
+        const originalInterestOutput =
+            document.getElementById('original-interest');
+
+        const newInterestOutput =
+            document.getElementById('new-interest');
+
+        const originalInterestBar =
+            document.getElementById('original-interest-bar');
+
+        const newInterestBar =
+            document.getElementById('new-interest-bar');
+
+        const interestReductionOutput =
+            document.getElementById('interest-reduction-percentage');
+
+        const originalTermOutput =
+            document.getElementById('original-term');
+
+        const newTermOutput =
+            document.getElementById('new-term');
+
+        const summaryOriginalInterest =
+            document.getElementById('summary-original-interest');
+
+        const summaryNewInterest =
+            document.getElementById('summary-new-interest');
+
+        const summarySaved =
+            document.getElementById('summary-saved');
+
+        const inputError =
+            document.getElementById('input-error');
+
+
+        // =========================================
+        // FORMATTERS
+        // =========================================
+
+        const currencyFormatter = new Intl.NumberFormat('en-GB', {
+
+            style: 'currency',
+
+            currency: 'GBP',
+
+            minimumFractionDigits: 2,
+
+            maximumFractionDigits: 2
+
+        });
+
+
+        function formatCurrency(value) {
+
+            return currencyFormatter.format(value);
+
+        }
+
+
+        function formatTerm(months) {
+
+            const years = Math.floor(months / 12);
+
+            const remainingMonths = months % 12;
+
+            return `${years} Years, ${remainingMonths} Months`;
+
+        }
+
+
+        function formatShortTerm(months) {
+
+            const years = Math.floor(months / 12);
+
+            const remainingMonths = months % 12;
+
+            if (years === 0) {
+
+                return `${remainingMonths} Months`;
+
+            }
+
+            if (remainingMonths === 0) {
+
+                return `${years} Years`;
+
+            }
+
+            return `${years} Years, ${remainingMonths} Months`;
+
+        }
+
+
+        // =========================================
+        // STANDARD MONTHLY PAYMENT
+        // =========================================
+
+        function calculateMonthlyPayment(balance, monthlyRate, months) {
+
+            if (monthlyRate === 0) {
+
+                return balance / months;
+
+            }
+
+            return balance * monthlyRate /
+
+                (1 - Math.pow(1 + monthlyRate, -months));
+
+        }
+
+
+        // =========================================
+        // MORTGAGE AMORTISATION
+        // =========================================
+
+        function simulateMortgage(
+
+            startingBalance,
+
+            monthlyRate,
+
+            monthlyPayment,
+
+            maximumMonths,
+
+            initialLumpSum = 0
+
+        ) {
+
+            let balance = startingBalance;
+
+            let totalInterest = 0;
+
+            let actualMonths = 0;
+
+
+            // Apply lump sum immediately
+
+            balance = Math.max(
+
+                0,
+
+                balance - initialLumpSum
+
+            );
+
+
+            if (balance <= 0) {
+
+                return {
+
+                    months: 0,
+
+                    totalInterest: 0,
+
+                    totalPaid: initialLumpSum
+
+                };
+
+            }
+
+
+            // Calculate each monthly repayment
+
+            for (let month = 1; month <= maximumMonths; month++) {
+
+                const interest = balance * monthlyRate;
+
+                totalInterest += interest;
+
+
+                const amountDue = balance + interest;
+
+                const payment = Math.min(
+
+                    monthlyPayment,
+
+                    amountDue
+
+                );
+
+
+                const capitalRepaid = payment - interest;
+
+
+                if (capitalRepaid < 0) {
+
+                    return {
+
+                        months: Infinity,
+
+                        totalInterest: Infinity,
+
+                        totalPaid: Infinity
+
+                    };
+
+                }
+
+
+                balance -= capitalRepaid;
+
+                actualMonths = month;
+
+
+                // Mortgage fully repaid
+
+                if (balance < 0.005) {
+
+                    balance = 0;
+
+                    break;
+
+                }
+
+            }
+
+
+            // If there is still debt after the original term,
+            // the payment schedule is insufficient.
+
+            if (balance >= 0.005) {
+
+                return {
+
+                    months: Infinity,
+
+                    totalInterest: Infinity,
+
+                    totalPaid: Infinity
+
+                };
+
+            }
+
+
+            return {
+
+                months: actualMonths,
+
+                totalInterest: totalInterest,
+
+                totalPaid: startingBalance + initialLumpSum + totalInterest
+
+            };
+
+        }
+
+
+        // =========================================
+        // VALIDATION
+        // =========================================
+
+        function getInputs() {
+
+            const balance = Number(balanceInput.value);
+
+            const annualRate = Number(rateInput.value);
+
+            const years = Number(termInput.value);
+
+            const monthlyOverpayment =
+                Number(monthlyOverpaymentInput.value);
+
+            const lumpSum = Number(lumpSumInput.value);
+
+
+            const fields = [
+
+                {
+                    name: 'Mortgage balance',
+                    value: balance,
+                    min: 1,
+                    max: 100000000
+                },
+
+                {
+                    name: 'Annual interest rate',
+                    value: annualRate,
+                    min: 0,
+                    max: 30
+                },
+
+                {
+                    name: 'Remaining term',
+                    value: years,
+                    min: 1,
+                    max: 50
+                },
+
+                {
+                    name: 'Monthly overpayment',
+                    value: monthlyOverpayment,
+                    min: 0,
+                    max: 100000000
+                },
+
+                {
+                    name: 'One-off lump sum',
+                    value: lumpSum,
+                    min: 0,
+                    max: 100000000
+                }
+
+            ];
+
+
+            for (const field of fields) {
+
+                if (
+
+                    !Number.isFinite(field.value) ||
+
+                    field.value < field.min ||
+
+                    field.value > field.max
+
+                ) {
+
+                    throw new Error(
+
+                        `${field.name} must be between ${field.min} and ${field.max.toLocaleString('en-GB')}.`
+
+                    );
+
+                }
+
+            }
+
+
+            if (years % 1 !== 0) {
+
+                throw new Error(
+
+                    'Remaining term must be a whole number of years.'
+
+                );
+
+            }
+
+
+            if (lumpSum >= balance && balance > 0) {
+
+                throw new Error(
+
+                    'The lump sum must be smaller than your outstanding mortgage balance.'
+
+                );
+
+            }
+
+
+            return {
+
+                balance,
+
+                annualRate,
+
+                years,
+
+                monthlyOverpayment,
+
+                lumpSum
+
+            };
+
+        }
+
+
+        // =========================================
+        // UPDATE RESULTS
+        // =========================================
+
+        function updateCalculator() {
+
+            try {
+
+                const values = getInputs();
+
+                inputError.classList.add('hidden');
+
+
+                const {
+
+                    balance,
+
+                    annualRate,
+
+                    years,
+
+                    monthlyOverpayment,
+
+                    lumpSum
+
+                } = values;
+
+
+                const months = years * 12;
+
+                const monthlyRate = annualRate / 100 / 12;
+
+
+                // Original mortgage repayment
+
+                const standardPayment = calculateMonthlyPayment(
+
+                    balance,
+
+                    monthlyRate,
+
+                    months
+
+                );
+
+
+                // Original repayment schedule
+
+                const originalResult = simulateMortgage(
+
+                    balance,
+
+                    monthlyRate,
+
+                    standardPayment,
+
+                    months
+
+                );
+
+
+                // New monthly repayment including overpayment
+
+                const newPayment =
+
+                    standardPayment + monthlyOverpayment;
+
+
+                // Accelerated repayment schedule
+
+                const newResult = simulateMortgage(
+
+                    balance,
+
+                    monthlyRate,
+
+                    newPayment,
+
+                    months,
+
+                    lumpSum
+
+                );
+
+
+                if (
+
+                    !Number.isFinite(newResult.totalInterest) ||
+
+                    !Number.isFinite(originalResult.totalInterest)
+
+                ) {
+
+                    throw new Error(
+
+                        'These payment amounts cannot repay the mortgage within the selected term. Increase your monthly payment.'
+
+                    );
+
+                }
+
+
+                // Interest savings
+
+                const interestSaved = Math.max(
+
+                    0,
+
+                    originalResult.totalInterest -
+
+                    newResult.totalInterest
+
+                );
+
+
+                // Time saved
+
+                const timeSaved = Math.max(
+
+                    0,
+
+                    originalResult.months -
+
+                    newResult.months
+
+                );
+
+
+                // Interest reduction percentage
+
+                const interestReduction =
+
+                    originalResult.totalInterest > 0
+
+                    ? (
+
+                        interestSaved /
+
+                        originalResult.totalInterest
+
+                    ) * 100
+
+                    : 0;
+
+
+                // =================================
+                // DISPLAY MAIN RESULTS
+                // =================================
+
+                standardPaymentOutput.textContent =
+
+                    formatCurrency(standardPayment);
+
+
+                newPaymentOutput.textContent =
+
+                    formatCurrency(newPayment);
+
+
+                interestSavedOutput.textContent =
+
+                    formatCurrency(interestSaved);
+
+
+                timeSavedOutput.textContent =
+
+                    formatTerm(timeSaved);
+
+
+                // =================================
+                // DISPLAY INTEREST COMPARISON
+                // =================================
+
+                originalInterestOutput.textContent =
+
+                    formatCurrency(originalResult.totalInterest);
+
+
+                newInterestOutput.textContent =
+
+                    formatCurrency(newResult.totalInterest);
+
+
+                // Original interest is always 100%
+
+                originalInterestBar.style.width = '100%';
+
+
+                // New interest as a percentage of original
+
+                const newInterestPercentage =
+
+                    originalResult.totalInterest > 0
+
+                    ? (
+
+                        newResult.totalInterest /
+
+                        originalResult.totalInterest
+
+                    ) * 100
+
+                    : 0;
+
+
+                newInterestBar.style.width =
+
+                    Math.max(
+
+                        0,
+
+                        Math.min(100, newInterestPercentage)
+
+                    ) + '%';
+
+
+                interestReductionOutput.textContent =
+
+                    interestReduction.toFixed(2) + '%';
+
+
+                // =================================
+                // DISPLAY SUMMARY
+                // =================================
+
+                originalTermOutput.textContent =
+
+                    formatShortTerm(originalResult.months);
+
+
+                newTermOutput.textContent =
+
+                    formatShortTerm(newResult.months);
+
+
+                summaryOriginalInterest.textContent =
+
+                    formatCurrency(originalResult.totalInterest);
+
+
+                summaryNewInterest.textContent =
+
+                    formatCurrency(newResult.totalInterest);
+
+
+                summarySaved.textContent =
+
+                    formatCurrency(interestSaved);
+
+
+            }
+
+            catch (error) {
+
+                inputError.textContent = error.message;
+
+                inputError.classList.remove('hidden');
+
+            }
+
+        }
+
+
+        // =========================================
+        // REAL-TIME INPUT LISTENERS
+        // =========================================
+
+        const calculatorInputs = [
+
+            balanceInput,
+
+            rateInput,
+
+            termInput,
+
+            monthlyOverpaymentInput,
+
+            lumpSumInput
+
+        ];
+
+
+        calculatorInputs.forEach(input => {
+
+            input.addEventListener('input', updateCalculator);
+
+        });
+
+
+        // =========================================
+        // INITIAL CALCULATION
+        // =========================================
+
+        updateCalculator();
+
+    </script>
+
+</body>
+</html>
+© 2026 Greenexis Group Ltd. All rights reserved.

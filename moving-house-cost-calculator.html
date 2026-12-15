@@ -1,0 +1,879 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Moving House Cost Calculator UK 2026/27 | Greenexis Property Tools</title>
+  <meta name="description" content="Estimate your upfront house buying and moving costs in England and Northern Ireland. Calculate 2026/27 stamp duty, solicitor fees, surveys, removals and mortgage fees.">
+  <meta name="keywords" content="moving house cost calculator, UK house buying costs, stamp duty calculator, solicitor fees, conveyancing fees, removal costs, homebuyer survey">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.greenexisgroup.co.uk/moving-house-cost-calculator.html">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0F172A',
+            emerald: '#059669'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .result-card { transition: transform .2s ease; }
+    .result-card:hover { transform: translateY(-2px); }
+    input, select { color-scheme: light; }
+    .faq-item summary { cursor: pointer; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .breakdown-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .breakdown-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width .25s ease;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-slate-700">
+
+  <!-- HEADER -->
+  <header class="bg-navy text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-5">
+        <a href="index.html" class="text-2xl font-extrabold tracking-tight">
+          Greenexis Group Ltd <span class="text-emerald-400">UK</span>
+        </a>
+
+        <button id="menuButton"
+          class="md:hidden rounded-lg border border-slate-600 px-3 py-2 text-sm"
+          aria-label="Toggle navigation"
+          aria-expanded="false">
+          Menu
+        </button>
+
+        <nav id="mainNav" class="hidden md:flex md:items-center md:gap-6 text-sm font-medium">
+          <a href="index.html" class="hover:text-emerald-400 transition">Home</a>
+          <a href="stamp-duty-calculator.html" class="hover:text-emerald-400 transition">Stamp Duty</a>
+          <a href="mortgage-overpayment-calculator.html" class="hover:text-emerald-400 transition">Mortgage Overpayment</a>
+          <a href="buy-to-let-yield-calculator.html" class="hover:text-emerald-400 transition">Buy-to-Let Yield</a>
+          <a href="moving-house-cost-calculator.html" class="text-emerald-400">Moving Costs</a>
+        </nav>
+      </div>
+
+      <nav id="mobileNav" class="hidden md:hidden pb-5 flex-col gap-4 text-sm font-medium">
+        <a href="index.html" class="hover:text-emerald-400">Home</a>
+        <a href="stamp-duty-calculator.html" class="hover:text-emerald-400">Stamp Duty</a>
+        <a href="mortgage-overpayment-calculator.html" class="hover:text-emerald-400">Mortgage Overpayment</a>
+        <a href="buy-to-let-yield-calculator.html" class="hover:text-emerald-400">Buy-to-Let Yield</a>
+        <a href="moving-house-cost-calculator.html" class="text-emerald-400">Moving Costs</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="bg-slate-50 border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center">
+      <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4">
+        Free UK Property Calculator
+      </span>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy tracking-tight mb-5">
+        Moving House Cost Calculator
+      </h1>
+
+      <p class="text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+        Estimate the upfront costs of buying and moving into a property in England or Northern Ireland. Include stamp duty, conveyancing, surveys, removals and mortgage fees in one simple calculation.
+      </p>
+    </div>
+  </section>
+
+  <!-- MAIN CALCULATOR -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <div class="grid lg:grid-cols-5 gap-8 items-start">
+
+      <!-- INPUT PANEL -->
+      <section class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8">
+
+        <div class="mb-7">
+          <h2 class="text-2xl font-bold text-navy">Your moving costs</h2>
+          <p class="text-sm text-slate-500 mt-2">
+            Enter your purchase details and estimated fees below.
+          </p>
+        </div>
+
+        <form id="movingForm" class="space-y-5" novalidate>
+
+          <div>
+            <label for="purchasePrice" class="block text-sm font-semibold text-slate-700 mb-2">
+              Purchase Price (£)
+            </label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">£</span>
+              <input type="number" id="purchasePrice" min="1" step="1000" value="300000"
+                class="w-full rounded-lg border border-slate-300 py-3 pl-8 pr-4 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                required>
+            </div>
+          </div>
+
+          <div>
+            <label for="buyerType" class="block text-sm font-semibold text-slate-700 mb-2">
+              Buyer Type
+            </label>
+            <select id="buyerType"
+              class="w-full rounded-lg border border-slate-300 py-3 px-4 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+              <option value="firstTime">First-Time Buyer</option>
+              <option value="standard" selected>Standard Mover</option>
+              <option value="additional">Additional Property</option>
+            </select>
+            <p id="buyerHint" class="text-xs text-slate-500 mt-2">
+              Standard residential SDLT rates apply.
+            </p>
+          </div>
+
+          <div>
+            <label for="solicitorFees" class="block text-sm font-semibold text-slate-700 mb-2">
+              Solicitor / Conveyancing Fees (£)
+            </label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">£</span>
+              <input type="number" id="solicitorFees" min="0" step="50" value="1800"
+                class="w-full rounded-lg border border-slate-300 py-3 pl-8 pr-4 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                required>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">
+              Includes an illustrative allowance for legal and conveyancing work.
+            </p>
+          </div>
+
+          <div>
+            <label for="surveyLevel" class="block text-sm font-semibold text-slate-700 mb-2">
+              RICS Survey Level
+            </label>
+            <select id="surveyLevel"
+              class="w-full rounded-lg border border-slate-300 py-3 px-4 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+              <option value="0">None – £0</option>
+              <option value="500" selected>Level 2 HomeBuyer – £500</option>
+              <option value="900">Level 3 Building – £900</option>
+            </select>
+            <p class="text-xs text-slate-500 mt-1">
+              Illustrative survey prices; actual quotes vary by property.
+            </p>
+          </div>
+
+          <div>
+            <label for="removalCosts" class="block text-sm font-semibold text-slate-700 mb-2">
+              Removal Costs (£)
+            </label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">£</span>
+              <input type="number" id="removalCosts" min="0" step="50" value="800"
+                class="w-full rounded-lg border border-slate-300 py-3 pl-8 pr-4 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                required>
+            </div>
+          </div>
+
+          <div>
+            <label for="mortgageFees" class="block text-sm font-semibold text-slate-700 mb-2">
+              Mortgage Arrangement / Valuation Fees (£)
+            </label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">£</span>
+              <input type="number" id="mortgageFees" min="0" step="50" value="999"
+                class="w-full rounded-lg border border-slate-300 py-3 pl-8 pr-4 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+                required>
+            </div>
+          </div>
+
+          <div id="validationMessage"
+            class="hidden rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm p-3"
+            role="alert"></div>
+
+          <button type="button" id="resetButton"
+            class="w-full border border-slate-300 text-slate-700 font-semibold rounded-lg py-3 hover:bg-slate-50 transition">
+            Reset example figures
+          </button>
+
+        </form>
+      </section>
+
+      <!-- RESULTS PANEL -->
+      <section class="lg:col-span-3 space-y-6">
+
+        <div class="bg-navy rounded-2xl p-6 sm:p-8 text-white shadow-lg">
+          <p class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-2">
+            Total upfront moving costs
+          </p>
+
+          <div id="totalCosts" class="text-4xl sm:text-5xl font-extrabold tracking-tight">
+            £0
+          </div>
+
+          <p class="text-sm text-slate-300 mt-3">
+            Estimated stamp duty and selected buying and moving fees combined.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+
+          <div class="result-card bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+            <p class="text-sm text-slate-500 font-medium mb-2">Stamp Duty Portion</p>
+            <div id="stampDutyResult" class="text-3xl font-extrabold text-navy">£0</div>
+            <p class="text-xs text-slate-500 mt-2">Estimated 2026/27 England &amp; NI SDLT</p>
+          </div>
+
+          <div class="result-card bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+            <p class="text-sm text-slate-500 font-medium mb-2">Non-Tax Fees Portion</p>
+            <div id="nonTaxResult" class="text-3xl font-extrabold text-emerald">£0</div>
+            <p class="text-xs text-slate-500 mt-2">Legal, survey, removal and mortgage fees</p>
+          </div>
+
+        </div>
+
+        <!-- BREAKDOWN -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8">
+
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
+            <div>
+              <h3 class="text-xl font-bold text-navy">Itemised cost breakdown</h3>
+              <p class="text-sm text-slate-500 mt-1">
+                See where your upfront budget is going.
+              </p>
+            </div>
+            <span id="buyerTypeBadge" class="text-xs font-bold rounded-full px-3 py-2 bg-slate-200 text-slate-700">
+              Standard Mover
+            </span>
+          </div>
+
+          <div class="space-y-5">
+
+            <div>
+              <div class="flex justify-between gap-4 text-sm mb-2">
+                <span class="font-semibold text-slate-700">Stamp Duty Land Tax</span>
+                <strong id="breakdownStamp" class="text-navy tabular-nums">£0</strong>
+              </div>
+              <div class="breakdown-bar">
+                <div id="barStamp" class="breakdown-fill bg-navy" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between gap-4 text-sm mb-2">
+                <span class="font-semibold text-slate-700">Solicitor / Conveyancing</span>
+                <strong id="breakdownSolicitor" class="text-slate-700 tabular-nums">£0</strong>
+              </div>
+              <div class="breakdown-bar">
+                <div id="barSolicitor" class="breakdown-fill bg-emerald-600" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between gap-4 text-sm mb-2">
+                <span class="font-semibold text-slate-700">Property Survey</span>
+                <strong id="breakdownSurvey" class="text-slate-700 tabular-nums">£0</strong>
+              </div>
+              <div class="breakdown-bar">
+                <div id="barSurvey" class="breakdown-fill bg-teal-500" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between gap-4 text-sm mb-2">
+                <span class="font-semibold text-slate-700">Removal Costs</span>
+                <strong id="breakdownRemoval" class="text-slate-700 tabular-nums">£0</strong>
+              </div>
+              <div class="breakdown-bar">
+                <div id="barRemoval" class="breakdown-fill bg-cyan-500" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between gap-4 text-sm mb-2">
+                <span class="font-semibold text-slate-700">Mortgage Arrangement / Valuation</span>
+                <strong id="breakdownMortgage" class="text-slate-700 tabular-nums">£0</strong>
+              </div>
+              <div class="breakdown-bar">
+                <div id="barMortgage" class="breakdown-fill bg-indigo-500" style="width:0%"></div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="border-t border-slate-300 mt-7 pt-5 space-y-3">
+            <div class="flex justify-between gap-4 text-sm">
+              <span class="text-slate-600">Stamp duty total</span>
+              <strong id="summaryStamp" class="text-navy tabular-nums">£0</strong>
+            </div>
+
+            <div class="flex justify-between gap-4 text-sm">
+              <span class="text-slate-600">All other fees</span>
+              <strong id="summaryFees" class="text-navy tabular-nums">£0</strong>
+            </div>
+
+            <div class="flex justify-between gap-4 border-t border-slate-300 pt-4">
+              <span class="font-bold text-navy">Total upfront costs</span>
+              <strong id="summaryTotal" class="font-extrabold text-emerald text-xl tabular-nums">£0</strong>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-lg bg-amber-50 border border-amber-200 p-4 text-xs leading-relaxed text-amber-900">
+            <strong>Budgeting note:</strong> These figures are estimates, not quotes. The total excludes your deposit, mortgage repayments, estate agent fees on a sale, ongoing bills and other costs not entered. It also excludes possible leasehold, specialist legal, lender, insurance and property-specific charges.
+          </div>
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-5">
+          <h3 class="font-bold text-emerald-900 mb-2">Your stamp duty estimate</h3>
+          <p id="stampDutyExplanation" class="text-sm text-emerald-900 leading-relaxed">
+            Your SDLT estimate will appear here.
+          </p>
+          <p class="text-xs text-emerald-900 mt-3">
+            This calculator applies the standard England and Northern Ireland residential rates and the selected buyer category. Non-UK resident surcharges and specialist reliefs are not included.
+          </p>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- SEO CONTENT -->
+    <article class="max-w-4xl mx-auto mt-20 prose prose-slate prose-lg">
+
+      <h2 class="text-3xl font-extrabold text-navy mb-6">
+        How Much Does It Cost to Move House in the UK?
+      </h2>
+
+      <p>
+        Buying a home involves more than finding a property and arranging a mortgage. There are several upfront expenses to pay before, during and immediately after completion. These can add thousands of pounds to the cost of moving, so it is important to plan your budget early. This moving house cost calculator helps estimate some of the main expenses for buyers in England and Northern Ireland, including Stamp Duty Land Tax (SDLT), conveyancing, surveys, removals and mortgage fees.
+      </p>
+
+      <h3 class="text-2xl font-bold text-navy mt-10">1. Stamp Duty Land Tax</h3>
+
+      <p>
+        Stamp Duty Land Tax is often one of the largest costs when buying a home in England or Northern Ireland. The amount depends on the purchase price and your circumstances as a buyer. Standard residential SDLT is calculated in bands, meaning each rate applies only to the part of the price within that band rather than to the entire purchase price.
+      </p>
+
+      <p>
+        Under the standard residential rates used for 2026/27, the first £125,000 is charged at 0%, the portion from £125,001 to £250,000 at 2%, the portion from £250,001 to £925,000 at 5%, the portion from £925,001 to £1.5 million at 10%, and the amount above £1.5 million at 12%.
+      </p>
+
+      <p>
+        First-time buyers may qualify for relief if they and anyone buying with them meet the eligibility rules and intend to occupy the property as their main home. Qualifying purchases pay no SDLT on the first £300,000 and 5% on the portion above £300,000 up to £500,000. If the purchase price exceeds £500,000, first-time buyer relief is not available and standard rates apply.
+      </p>
+
+      <p>
+        Buyers purchasing an additional residential property will usually pay a further 5 percentage points on top of the standard rates. There are exceptions, including certain transactions where a buyer is replacing their main residence. Check the current HMRC rules carefully before relying on an estimate.
+      </p>
+
+      <h3 class="text-2xl font-bold text-navy mt-10">2. Solicitor and conveyancing fees</h3>
+
+      <p>
+        A solicitor or licensed conveyancer manages the legal work involved in transferring property ownership. Their work may include reviewing the contract, checking the title, carrying out searches, raising enquiries, dealing with the lender and arranging completion. Fees vary according to the property price, location, tenure and complexity of the transaction.
+      </p>
+
+      <p>
+        Ask whether a quote includes VAT, bank transfer fees, identity checks, search costs and Land Registry charges. Leasehold purchases can involve additional work and charges, such as reviewing a lease, obtaining a management information pack and dealing with a managing agent. A low headline quote may not include every disbursement.
+      </p>
+
+      <h3 class="text-2xl font-bold text-navy mt-10">3. Property surveys and inspections</h3>
+
+      <p>
+        A mortgage valuation is primarily for the lender and should not be treated as a detailed assessment of the property's condition. A separate survey can help identify defects, repair requirements and potential risks before you commit to buying.
+      </p>
+
+      <p>
+        A RICS Level 2 survey is generally suited to conventional properties in reasonable condition. It provides an assessment of visible defects and highlights issues that may need attention. A Level 3 Building Survey is more detailed and is often appropriate for older, altered, unusual or visibly problematic buildings. The right choice depends on the property's age, construction and condition, not simply its price.
+      </p>
+
+      <h3 class="text-2xl font-bold text-navy mt-10">4. Mortgage arrangement and valuation fees</h3>
+
+      <p>
+        Mortgage lenders may charge a product or arrangement fee for setting up a mortgage. Some products also have valuation or administration fees. These costs vary considerably between lenders and mortgage deals. In some cases, a lender allows an arrangement fee to be added to the mortgage, but doing so means paying interest on that fee over the mortgage term.
+      </p>
+
+      <p>
+        Check whether the fee is refundable if the purchase does not complete, whether it must be paid upfront and whether the advertised mortgage rate depends on choosing a particular fee option. A mortgage adviser or lender can explain the full cost of each product.
+      </p>
+
+      <h3 class="text-2xl font-bold text-navy mt-10">5. Removal costs and moving-day expenses</h3>
+
+      <p>
+        Removal costs depend on how much you own, the distance between properties, access, parking and the level of service you choose. A basic removals service may transport packed belongings, while a full packing service can include packing materials, dismantling furniture and unpacking at your new home.
+      </p>
+
+      <p>
+        You may also need to budget for storage, specialist handling of large items, packing supplies, cleaning, parking permits and temporary accommodation if completion dates do not line up. Request written quotes and check what is covered, including insurance and cancellation terms.
+      </p>
+
+      <h3 class="text-2xl font-bold text-navy mt-10">6. Hidden costs to remember</h3>
+
+      <p>
+        Some expenses are easy to overlook when planning a move. Leasehold buyers may face service charge apportionments, ground rent where applicable, management pack fees and notice fees. Other possible costs include buildings insurance, mortgage broker fees, electronic transfer charges, additional searches, specialist surveys, locksmiths, utility connections and initial repairs.
+      </p>
+
+      <p>
+        If you are selling a property as well as buying, remember that estate agent fees, an Energy Performance Certificate if needed, legal fees on the sale and any mortgage exit or early repayment charges may also apply. These are not included in this calculator.
+      </p>
+
+      <h3 class="text-2xl font-bold text-navy mt-10">7. How much should you budget?</h3>
+
+      <p>
+        There is no single moving cost that applies to every buyer. A first-time buyer purchasing a lower-priced home may pay no SDLT if eligible for relief, while a buyer purchasing a more expensive property or an additional home could face a much larger tax bill. Legal fees, surveys, mortgage products and removal requirements also vary.
+      </p>
+
+      <p>
+        Use this calculator to create an initial estimate, then replace the example amounts with written quotes from your solicitor, surveyor, lender and removal company. Keep a contingency for unexpected work or delays. Remember that the figures shown are moving and transaction costs only: they do not include your deposit or the full amount of cash needed to complete the purchase. A realistic budget should account for both.
+      </p>
+
+      <!-- FAQ -->
+      <h2 class="text-3xl font-extrabold text-navy mt-14 mb-6">
+        Frequently Asked Questions
+      </h2>
+
+      <div class="space-y-4 not-prose">
+
+        <details class="faq-item border border-slate-200 rounded-xl p-5">
+          <summary class="font-bold text-navy flex justify-between gap-4">
+            What costs should I budget for when buying a house?
+            <span class="text-emerald-600">+</span>
+          </summary>
+          <p class="text-slate-600 text-sm leading-relaxed mt-4">
+            Common upfront costs include Stamp Duty Land Tax where applicable, solicitor and conveyancing fees, property searches, a survey, mortgage arrangement and valuation fees, and removal costs. You may also need to budget for leasehold charges, insurance, storage, repairs and other property-specific expenses.
+          </p>
+        </details>
+
+        <details class="faq-item border border-slate-200 rounded-xl p-5">
+          <summary class="font-bold text-navy flex justify-between gap-4">
+            Do first-time buyers pay stamp duty in 2026/27?
+            <span class="text-emerald-600">+</span>
+          </summary>
+          <p class="text-slate-600 text-sm leading-relaxed mt-4">
+            Eligible first-time buyers purchasing a qualifying main residence for £500,000 or less pay no SDLT on the first £300,000 and 5% on the portion above £300,000. If the purchase price is more than £500,000, first-time buyer relief is unavailable and standard residential rates apply. All joint buyers must meet the relevant first-time buyer conditions.
+          </p>
+        </details>
+
+        <details class="faq-item border border-slate-200 rounded-xl p-5">
+          <summary class="font-bold text-navy flex justify-between gap-4">
+            Is a mortgage valuation the same as a homebuyer survey?
+            <span class="text-emerald-600">+</span>
+          </summary>
+          <p class="text-slate-600 text-sm leading-relaxed mt-4">
+            No. A mortgage valuation is primarily for the lender to assess the property's suitability as security for the loan. A separate RICS survey provides information about the property's condition and possible defects. A Level 2 or Level 3 survey may help you understand repair needs and make a more informed purchase decision.
+          </p>
+        </details>
+
+        <details class="faq-item border border-slate-200 rounded-xl p-5">
+          <summary class="font-bold text-navy flex justify-between gap-4">
+            Does this calculator include my deposit?
+            <span class="text-emerald-600">+</span>
+          </summary>
+          <p class="text-slate-600 text-sm leading-relaxed mt-4">
+            No. The total shown estimates stamp duty and the selected transaction and moving fees. Your deposit is separate and should be added when calculating the full amount of cash you need to complete your purchase. The calculator also excludes costs that are not entered, such as estate agent fees on a sale and certain leasehold charges.
+          </p>
+        </details>
+
+      </div>
+    </article>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy text-slate-300 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-3 gap-10">
+
+        <div>
+          <a href="index.html" class="text-2xl font-extrabold text-white tracking-tight">
+            Greenexis Group Ltd <span class="text-emerald-400">UK</span>
+          </a>
+          <p class="text-sm leading-relaxed mt-4 max-w-sm">
+            Free, easy-to-use UK property and mortgage calculators to help you make more informed financial decisions.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-white mb-4">Calculators</h3>
+          <ul class="space-y-3 text-sm">
+            <li><a href="stamp-duty-calculator.html" class="hover:text-emerald-400">Stamp Duty Calculator</a></li>
+            <li><a href="mortgage-overpayment-calculator.html" class="hover:text-emerald-400">Mortgage Overpayment Calculator</a></li>
+            <li><a href="buy-to-let-yield-calculator.html" class="hover:text-emerald-400">Buy-to-Let Yield Calculator</a></li>
+            <li><a href="moving-house-cost-calculator.html" class="hover:text-emerald-400">Moving House Cost Calculator</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-white mb-4">Important Information</h3>
+          <p class="text-sm leading-relaxed">
+            Greenexis Property Tools provides estimates for educational and illustrative purposes only. Calculations are not financial, legal or tax advice. Always check current rules and seek professional advice before making financial decisions.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="border-t border-slate-700 mt-10 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-slate-400">
+        <p>&copy; 2026 Greenexis Property Tools. All rights reserved.</p>
+        <p>Independent calculators. Clearer property decisions.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CALCULATOR JAVASCRIPT -->
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    const defaults = {
+      purchasePrice: 300000,
+      buyerType: 'standard',
+      solicitorFees: 1800,
+      surveyLevel: '500',
+      removalCosts: 800,
+      mortgageFees: 999
+    };
+
+    const moneyFormatter = new Intl.NumberFormat('en-GB', {
+      style: 'currency',
+      currency: 'GBP',
+      maximumFractionDigits: 0
+    });
+
+    const preciseMoneyFormatter = new Intl.NumberFormat('en-GB', {
+      style: 'currency',
+      currency: 'GBP',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    function money(value) {
+      return moneyFormatter.format(value);
+    }
+
+    function preciseMoney(value) {
+      return preciseMoneyFormatter.format(value);
+    }
+
+    /*
+      England and Northern Ireland residential SDLT rates
+      applicable from 1 April 2025 and used for 2026/27.
+
+      Standard:
+        £0 - £125,000       0%
+        £125,000 - £250,000 2%
+        £250,000 - £925,000 5%
+        £925,000 - £1.5m    10%
+        Above £1.5m         12%
+
+      First-time buyer relief:
+        £0 - £300,000       0%
+        £300,000 - £500,000 5%
+        Above £500,000      Standard rates (no relief)
+
+      Additional property:
+        Standard rates + 5 percentage points.
+    */
+
+    const standardBands = [
+      { limit: 125000, rate: 0.00 },
+      { limit: 250000, rate: 0.02 },
+      { limit: 925000, rate: 0.05 },
+      { limit: 1500000, rate: 0.10 },
+      { limit: Infinity, rate: 0.12 }
+    ];
+
+    function calculateStandardSDLT(price, additionalProperty = false) {
+      const surcharge = additionalProperty ? 0.05 : 0;
+      let tax = 0;
+      let lowerLimit = 0;
+
+      for (const band of standardBands) {
+        const taxableInBand = Math.max(
+          0,
+          Math.min(price, band.limit) - lowerLimit
+        );
+
+        tax += taxableInBand * (band.rate + surcharge);
+        lowerLimit = band.limit;
+
+        if (price <= band.limit) break;
+      }
+
+      return tax;
+    }
+
+    function calculateFirstTimeBuyerSDLT(price) {
+      if (price > 500000) {
+        return calculateStandardSDLT(price, false);
+      }
+
+      if (price <= 300000) {
+        return 0;
+      }
+
+      return (price - 300000) * 0.05;
+    }
+
+    function calculateSDLT(price, buyerType) {
+      if (buyerType === 'firstTime') {
+        return calculateFirstTimeBuyerSDLT(price);
+      }
+
+      if (buyerType === 'additional') {
+        return calculateStandardSDLT(price, true);
+      }
+
+      return calculateStandardSDLT(price, false);
+    }
+
+    function readInputs() {
+      return {
+        purchasePrice: Number($('purchasePrice').value),
+        buyerType: $('buyerType').value,
+        solicitorFees: Number($('solicitorFees').value),
+        surveyCost: Number($('surveyLevel').value),
+        removalCosts: Number($('removalCosts').value),
+        mortgageFees: Number($('mortgageFees').value)
+      };
+    }
+
+    function validate(data) {
+      if (!Number.isFinite(data.purchasePrice) || data.purchasePrice <= 0) {
+        return 'Enter a purchase price greater than £0.';
+      }
+
+      if (!Number.isFinite(data.solicitorFees) || data.solicitorFees < 0) {
+        return 'Enter valid solicitor or conveyancing fees of £0 or more.';
+      }
+
+      if (!Number.isFinite(data.surveyCost) || data.surveyCost < 0) {
+        return 'Select a valid survey option.';
+      }
+
+      if (!Number.isFinite(data.removalCosts) || data.removalCosts < 0) {
+        return 'Enter valid removal costs of £0 or more.';
+      }
+
+      if (!Number.isFinite(data.mortgageFees) || data.mortgageFees < 0) {
+        return 'Enter valid mortgage fees of £0 or more.';
+      }
+
+      if (!['firstTime', 'standard', 'additional'].includes(data.buyerType)) {
+        return 'Select a valid buyer type.';
+      }
+
+      return '';
+    }
+
+    function calculate(data) {
+      const stampDuty = calculateSDLT(
+        data.purchasePrice,
+        data.buyerType
+      );
+
+      const nonTaxFees =
+        data.solicitorFees +
+        data.surveyCost +
+        data.removalCosts +
+        data.mortgageFees;
+
+      const total = stampDuty + nonTaxFees;
+
+      return {
+        stampDuty,
+        solicitorFees: data.solicitorFees,
+        surveyCost: data.surveyCost,
+        removalCosts: data.removalCosts,
+        mortgageFees: data.mortgageFees,
+        nonTaxFees,
+        total
+      };
+    }
+
+    function buyerLabel(type) {
+      const labels = {
+        firstTime: 'First-Time Buyer',
+        standard: 'Standard Mover',
+        additional: 'Additional Property'
+      };
+
+      return labels[type] || 'Buyer';
+    }
+
+    function getStampDutyExplanation(data, result) {
+      const price = money(data.purchasePrice);
+
+      if (data.buyerType === 'firstTime' && data.purchasePrice <= 500000) {
+        if (data.purchasePrice <= 300000) {
+          return `For a qualifying first-time buyer purchasing at ${price}, the estimated SDLT is £0. First-time buyer relief applies to eligible purchases up to £500,000.`;
+        }
+
+        return `For a qualifying first-time buyer purchasing at ${price}, the first £300,000 is charged at 0% and the remaining portion up to £500,000 is charged at 5%. Your estimated SDLT is ${money(result.stampDuty)}.`;
+      }
+
+      if (data.buyerType === 'firstTime' && data.purchasePrice > 500000) {
+        return `At ${price}, the purchase price exceeds the £500,000 first-time buyer relief limit. The standard residential SDLT rates have therefore been applied. Your estimated SDLT is ${money(result.stampDuty)}.`;
+      }
+
+      if (data.buyerType === 'additional') {
+        return `The additional-property calculation applies a 5-percentage-point surcharge to each standard SDLT band. On a purchase price of ${price}, the estimated SDLT is ${money(result.stampDuty)}. Certain replacement-main-residence transactions and other exceptions may be treated differently.`;
+      }
+
+      return `Standard residential SDLT bands have been applied to your purchase price of ${price}. Your estimated SDLT is ${money(result.stampDuty)}.`;
+    }
+
+    function setBar(id, amount, total) {
+      const width = total > 0 ? (amount / total) * 100 : 0;
+      $(id).style.width = Math.max(0, Math.min(100, width)) + '%';
+    }
+
+    function renderResults(data, result) {
+      $('totalCosts').textContent = money(result.total);
+      $('stampDutyResult').textContent = money(result.stampDuty);
+      $('nonTaxResult').textContent = money(result.nonTaxFees);
+
+      $('breakdownStamp').textContent = preciseMoney(result.stampDuty);
+      $('breakdownSolicitor').textContent = preciseMoney(result.solicitorFees);
+      $('breakdownSurvey').textContent = preciseMoney(result.surveyCost);
+      $('breakdownRemoval').textContent = preciseMoney(result.removalCosts);
+      $('breakdownMortgage').textContent = preciseMoney(result.mortgageFees);
+
+      $('summaryStamp').textContent = preciseMoney(result.stampDuty);
+      $('summaryFees').textContent = preciseMoney(result.nonTaxFees);
+      $('summaryTotal').textContent = preciseMoney(result.total);
+
+      $('buyerTypeBadge').textContent = buyerLabel(data.buyerType);
+      $('stampDutyExplanation').textContent = getStampDutyExplanation(data, result);
+
+      setBar('barStamp', result.stampDuty, result.total);
+      setBar('barSolicitor', result.solicitorFees, result.total);
+      setBar('barSurvey', result.surveyCost, result.total);
+      setBar('barRemoval', result.removalCosts, result.total);
+      setBar('barMortgage', result.mortgageFees, result.total);
+
+      const hints = {
+        firstTime: 'First-time buyer relief applies to qualifying main-residence purchases up to £500,000.',
+        standard: 'Standard residential SDLT rates apply.',
+        additional: 'A 5-percentage-point higher-rate surcharge is applied to the standard residential SDLT bands.'
+      };
+
+      $('buyerHint').textContent = hints[data.buyerType];
+    }
+
+    function showValidation(message) {
+      $('validationMessage').textContent = message;
+      $('validationMessage').classList.remove('hidden');
+    }
+
+    function clearValidation() {
+      $('validationMessage').textContent = '';
+      $('validationMessage').classList.add('hidden');
+    }
+
+    function updateCalculator() {
+      clearValidation();
+
+      const data = readInputs();
+      const error = validate(data);
+
+      if (error) {
+        showValidation(error);
+        return;
+      }
+
+      const result = calculate(data);
+      renderResults(data, result);
+    }
+
+    const inputIds = [
+      'purchasePrice',
+      'buyerType',
+      'solicitorFees',
+      'surveyLevel',
+      'removalCosts',
+      'mortgageFees'
+    ];
+
+    inputIds.forEach(id => {
+      $(id).addEventListener('input', updateCalculator);
+      $(id).addEventListener('change', updateCalculator);
+    });
+
+    $('resetButton').addEventListener('click', () => {
+      Object.entries(defaults).forEach(([id, value]) => {
+        $(id).value = value;
+      });
+
+      updateCalculator();
+    });
+
+    // Responsive navigation.
+    $('menuButton').addEventListener('click', () => {
+      const mobileNav = $('mobileNav');
+      const isHidden = mobileNav.classList.contains('hidden');
+
+      mobileNav.classList.toggle('hidden', !isHidden);
+      mobileNav.classList.toggle('flex', isHidden);
+
+      $('menuButton').setAttribute('aria-expanded', String(isHidden));
+    });
+
+    updateCalculator();
+  </script>
+
+  <!-- FAQ PAGE STRUCTURED DATA -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What costs should I budget for when buying a house?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Common upfront costs include Stamp Duty Land Tax where applicable, solicitor and conveyancing fees, property searches, a survey, mortgage arrangement and valuation fees, and removal costs. You may also need to budget for leasehold charges, insurance, storage, repairs and other property-specific expenses."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do first-time buyers pay stamp duty in 2026/27?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Eligible first-time buyers purchasing a qualifying main residence for £500,000 or less pay no SDLT on the first £300,000 and 5% on the portion above £300,000. If the purchase price is more than £500,000, first-time buyer relief is unavailable and standard residential rates apply. All joint buyers must meet the relevant first-time buyer conditions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is a mortgage valuation the same as a homebuyer survey?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. A mortgage valuation is primarily for the lender to assess the property's suitability as security for the loan. A separate RICS survey provides information about the property's condition and possible defects. A Level 2 or Level 3 survey may help you understand repair needs and make a more informed purchase decision."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this calculator include my deposit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The total shown estimates stamp duty and the selected transaction and moving fees. Your deposit is separate and should be added when calculating the full amount of cash you need to complete your purchase. The calculator also excludes costs that are not entered, such as estate agent fees on a sale and certain leasehold charges."
+        }
+      }
+    ]
+  }
+  </script>
+
+</body>
+</html>
+© 2026 Greenexis Group Ltd. All rights reserved.

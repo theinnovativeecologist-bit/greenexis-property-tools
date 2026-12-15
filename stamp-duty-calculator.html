@@ -1,0 +1,1669 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stamp Duty Calculator 2026/27 UK | Greenexis Property Tools</title>
+
+    <meta name="description" content="Calculate Stamp Duty Land Tax (SDLT) for England and Northern Ireland with our free 2026/27 calculator. Includes first-time buyer relief and the 5% additional property surcharge.">
+
+    <meta name="keywords" content="stamp duty calculator 2026, SDLT calculator UK, stamp duty England, stamp duty Northern Ireland, first time buyer stamp duty, additional property stamp duty">
+
+    <meta name="author" content="Greenexis Property Tools">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0F172A">
+
+    <link rel="canonical" href="https://www.greenexis.co.uk/stamp-duty-calculator.html">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0F172A',
+                        emerald: '#059669',
+                        emeraldLight: '#ECFDF5'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        }
+
+        .nav-link {
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #059669;
+        }
+
+        .result-card {
+            transition: all 0.2s ease;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #059669;
+            outline-offset: 2px;
+        }
+
+        .breakdown-table th,
+        .breakdown-table td {
+            padding: 13px 12px;
+            text-align: left;
+        }
+
+        .breakdown-table tbody tr {
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .breakdown-table tbody tr:last-child {
+            border-bottom: none;
+        }
+    </style>
+
+    <!-- FAQ STRUCTURED DATA -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How much is Stamp Duty in England in 2026/27?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "For standard residential purchases in England and Northern Ireland, SDLT is 0% on the first £125,000, 2% on the portion between £125,000 and £250,000, 5% between £250,000 and £925,000, 10% between £925,000 and £1.5 million, and 12% above £1.5 million."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Do first-time buyers pay Stamp Duty in 2026/27?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Eligible first-time buyers pay no SDLT on the first £300,000 and 5% on the portion between £300,000 and £500,000. The relief is unavailable for purchases above £500,000, where standard rates apply to the entire purchase price."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the additional property Stamp Duty surcharge?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The higher rates for additional residential properties generally add 5 percentage points to each standard SDLT band. This commonly applies when purchasing a second home or buy-to-let property while owning another residential property."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does Stamp Duty apply in Scotland and Wales?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. Scotland uses Land and Buildings Transaction Tax (LBTT), while Wales uses Land Transaction Tax (LTT). This calculator covers residential Stamp Duty Land Tax in England and Northern Ireland."
+                }
+            }
+        ]
+    }
+    </script>
+
+</head>
+
+<body class="bg-white text-slate-700 antialiased">
+
+    <!-- HEADER / NAVIGATION -->
+
+    <header class="bg-navy text-white shadow-lg">
+
+        <nav class="max-w-7xl mx-auto px-6 py-5">
+
+            <div class="flex flex-wrap items-center justify-between gap-4">
+
+                <a href="index.html"
+                   class="text-2xl font-extrabold tracking-tight">
+                    Greenexis Group Ltd <span class="text-emerald-400">UK</span>
+                </a>
+
+                <button
+                    id="menu-toggle"
+                    class="md:hidden text-white text-2xl"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="mobile-menu">
+                    ☰
+                </button>
+
+                <div class="hidden md:flex flex-wrap items-center gap-6 text-sm font-medium">
+
+                    <a href="index.html" class="nav-link">
+                        Home
+                    </a>
+
+                    <a href="stamp-duty-calculator.html" class="text-emerald-400">
+                        Stamp Duty
+                    </a>
+
+                    <a href="mortgage-overpayment-calculator.html" class="nav-link">
+                        Mortgage Overpayment
+                    </a>
+
+                    <a href="buy-to-let-yield-calculator.html" class="nav-link">
+                        Buy-to-Let Yield
+                    </a>
+
+                    <a href="moving-house-cost-calculator.html" class="nav-link">
+                        Moving Costs
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- MOBILE NAVIGATION -->
+
+            <div id="mobile-menu"
+                 class="hidden md:hidden flex-col gap-4 pt-6 text-sm font-medium">
+
+                <a href="index.html" class="nav-link">
+                    Home
+                </a>
+
+                <a href="stamp-duty-calculator.html" class="text-emerald-400">
+                    Stamp Duty Calculator
+                </a>
+
+                <a href="mortgage-overpayment-calculator.html" class="nav-link">
+                    Mortgage Overpayment Calculator
+                </a>
+
+                <a href="buy-to-let-yield-calculator.html" class="nav-link">
+                    Buy-to-Let Yield Calculator
+                </a>
+
+                <a href="moving-house-cost-calculator.html" class="nav-link">
+                    Moving House Cost Calculator
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="bg-slate-50 border-b border-slate-100">
+
+            <div class="max-w-7xl mx-auto px-6 py-14 md:py-20">
+
+                <div class="max-w-3xl mx-auto text-center">
+
+                    <span class="inline-flex items-center gap-2 bg-emeraldLight text-emerald-700 px-4 py-2 rounded-full text-sm font-semibold mb-6">
+
+                        <span class="w-2 h-2 bg-emerald rounded-full"></span>
+
+                        Free UK Property Calculator
+
+                    </span>
+
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-navy leading-tight mb-6">
+
+                        Stamp Duty Calculator
+                        <span class="text-emerald">2026/27</span>
+
+                    </h1>
+
+                    <p class="text-lg text-slate-600 leading-relaxed mb-6">
+
+                        Calculate how much Stamp Duty Land Tax (SDLT)
+                        you could pay when buying a residential property
+                        in England or Northern Ireland. Compare standard
+                        rates, first-time buyer relief and additional
+                        property surcharges instantly.
+
+                    </p>
+
+                    <p class="text-sm text-slate-500">
+
+                        Official residential rate bands applicable
+                        from 1 April 2025, including the 2026/27 tax year.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALCULATOR -->
+
+        <section class="py-14 md:py-20">
+
+            <div class="max-w-5xl mx-auto px-6">
+
+                <div class="bg-white border border-slate-200 rounded-2xl shadow-lg overflow-hidden">
+
+                    <!-- CALCULATOR HEADER -->
+
+                    <div class="bg-navy px-7 py-7 md:px-10">
+
+                        <h2 class="text-2xl font-bold text-white">
+
+                            Calculate Your Stamp Duty
+
+                        </h2>
+
+                        <p class="text-slate-300 text-sm mt-2">
+
+                            Enter your property details to see your
+                            estimated SDLT instantly.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- INPUTS -->
+
+                    <div class="p-7 md:p-10">
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+
+                            <!-- PROPERTY PRICE -->
+
+                            <div>
+
+                                <label for="property-price"
+                                       class="block text-sm font-semibold text-navy mb-3">
+
+                                    Property Price (£)
+
+                                </label>
+
+                                <div class="relative">
+
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 font-semibold">
+
+                                        £
+
+                                    </span>
+
+                                    <input
+                                        type="number"
+                                        id="property-price"
+                                        min="0"
+                                        max="100000000"
+                                        step="1000"
+                                        value="350000"
+                                        placeholder="Enter property price"
+                                        class="w-full border border-slate-300 rounded-lg py-4 pl-9 pr-4 text-navy font-semibold text-lg">
+
+                                </div>
+
+                                <p class="text-xs text-slate-500 mt-2">
+
+                                    Enter the total purchase price of the property.
+
+                                </p>
+
+                            </div>
+
+
+                            <!-- BUYER TYPE -->
+
+                            <div>
+
+                                <label for="buyer-type"
+                                       class="block text-sm font-semibold text-navy mb-3">
+
+                                    Buyer Type
+
+                                </label>
+
+                                <select
+                                    id="buyer-type"
+                                    class="w-full border border-slate-300 rounded-lg py-4 px-4 text-navy font-medium bg-white">
+
+                                    <option value="standard">
+
+                                        Standard Next Home Buyer
+
+                                    </option>
+
+                                    <option value="first-time">
+
+                                        First-Time Buyer
+
+                                    </option>
+
+                                    <option value="additional">
+
+                                        Additional Property / Buy-to-Let
+
+                                    </option>
+
+                                </select>
+
+                                <p class="text-xs text-slate-500 mt-2">
+
+                                    Select the buyer category that applies.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- FIRST TIME BUYER WARNING -->
+
+                        <div id="first-time-notice"
+                             class="hidden mt-7 bg-amber-50 border border-amber-200 rounded-xl p-4">
+
+                            <p class="text-sm text-amber-800 font-medium">
+
+                                <strong>First-time buyer relief unavailable:</strong>
+
+                                Properties costing more than £500,000
+                                do not qualify for first-time buyer relief.
+                                Standard SDLT rates will apply to the
+                                entire purchase price.
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- RESULTS -->
+
+                        <div class="mt-10">
+
+                            <h3 class="text-xl font-bold text-navy mb-5">
+
+                                Your Stamp Duty Estimate
+
+                            </h3>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+                                <!-- TOTAL TAX -->
+
+                                <div class="result-card bg-emeraldLight border border-emerald-100 rounded-xl p-6 sm:col-span-2">
+
+                                    <p class="text-sm font-semibold text-emerald-800 mb-2">
+
+                                        Total Stamp Duty Payable
+
+                                    </p>
+
+                                    <p id="total-tax"
+                                       class="text-4xl md:text-5xl font-extrabold text-emerald">
+
+                                        £0.00
+
+                                    </p>
+
+                                    <p class="text-xs text-emerald-800 mt-3">
+
+                                        Estimated Stamp Duty Land Tax
+
+                                    </p>
+
+                                </div>
+
+
+                                <!-- EFFECTIVE RATE -->
+
+                                <div class="result-card bg-slate-50 border border-slate-200 rounded-xl p-6">
+
+                                    <p class="text-sm font-semibold text-slate-500 mb-2">
+
+                                        Effective Tax Rate
+
+                                    </p>
+
+                                    <p id="effective-rate"
+                                       class="text-3xl font-extrabold text-navy">
+
+                                        0.00%
+
+                                    </p>
+
+                                    <p class="text-xs text-slate-500 mt-2">
+
+                                        Percentage of the property price paid in SDLT.
+
+                                    </p>
+
+                                </div>
+
+
+                                <!-- PROPERTY PRICE -->
+
+                                <div class="result-card bg-slate-50 border border-slate-200 rounded-xl p-6">
+
+                                    <p class="text-sm font-semibold text-slate-500 mb-2">
+
+                                        Property Purchase Price
+
+                                    </p>
+
+                                    <p id="display-price"
+                                       class="text-3xl font-extrabold text-navy">
+
+                                        £350,000
+
+                                    </p>
+
+                                    <p class="text-xs text-slate-500 mt-2">
+
+                                        Your entered property value.
+
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BREAKDOWN TABLE -->
+
+                        <div class="mt-10">
+
+                            <h3 class="text-xl font-bold text-navy mb-3">
+
+                                Stamp Duty Band Breakdown
+
+                            </h3>
+
+                            <p class="text-sm text-slate-500 mb-5">
+
+                                See how your estimated tax is calculated
+                                across the applicable SDLT bands.
+
+                            </p>
+
+                            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+
+                                <table class="breakdown-table w-full text-sm">
+
+                                    <thead class="bg-navy text-white">
+
+                                        <tr>
+
+                                            <th>Tax Band</th>
+
+                                            <th>Tax Rate</th>
+
+                                            <th>Taxable Amount</th>
+
+                                            <th>Tax Due</th>
+
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody id="breakdown-body">
+
+                                        <tr>
+
+                                            <td colspan="4" class="text-center text-slate-500 py-6">
+
+                                                Enter a property price to calculate your tax.
+
+                                            </td>
+
+                                        </tr>
+
+                                    </tbody>
+
+                                    <tfoot class="bg-slate-50 font-bold text-navy">
+
+                                        <tr>
+
+                                            <td colspan="3">
+
+                                                Total Stamp Duty
+
+                                            </td>
+
+                                            <td id="breakdown-total">
+
+                                                £0.00
+
+                                            </td>
+
+                                        </tr>
+
+                                    </tfoot>
+
+                                </table>
+
+                            </div>
+
+                            <p class="text-xs text-slate-500 mt-4">
+
+                                Figures are estimates and rounded to
+                                the nearest penny. Special transaction
+                                rules and additional surcharges may apply.
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- CALCULATOR NOTE -->
+
+                        <div class="mt-8 bg-slate-50 rounded-xl p-5 border border-slate-200">
+
+                            <p class="text-sm text-slate-600 leading-relaxed">
+
+                                <strong class="text-navy">Important:</strong>
+
+                                This calculator covers standard residential
+                                SDLT rates for England and Northern Ireland.
+                                It does not include the separate 2% non-UK
+                                resident surcharge or specialist transaction
+                                rules. Check your circumstances with HMRC
+                                before completing a purchase.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEO CONTENT -->
+
+        <section class="bg-slate-50 border-y border-slate-100 py-16 md:py-20">
+
+            <div class="max-w-4xl mx-auto px-6">
+
+                <h2 class="text-3xl font-bold text-navy mb-6">
+
+                    Stamp Duty Land Tax Explained: 2026/27 Guide
+
+                </h2>
+
+                <p class="text-slate-600 leading-relaxed mb-6">
+
+                    Buying a property is one of the biggest financial
+                    commitments most people will make. Alongside your
+                    deposit, mortgage repayments and solicitor fees,
+                    you may also need to budget for Stamp Duty Land Tax
+                    (SDLT). Understanding the applicable tax bands
+                    before making an offer can help you calculate the
+                    true cost of purchasing a home. Our Stamp Duty
+                    Calculator helps buyers estimate their potential
+                    liability using the residential SDLT rates applicable
+                    in England and Northern Ireland during the 2026/27
+                    tax year.
+
+                </p>
+
+
+                <!-- SECTION 1 -->
+
+                <h3 class="text-xl font-bold text-navy mb-3">
+
+                    1. What Are the England Stamp Duty Rates for 2026/27?
+
+                </h3>
+
+                <p class="text-slate-600 leading-relaxed mb-5">
+
+                    Stamp Duty Land Tax is a tax generally payable when
+                    purchasing property or land above certain thresholds
+                    in England and Northern Ireland. Since 1 April 2025,
+                    the standard residential nil-rate threshold has been
+                    £125,000. These rates continue to apply during the
+                    2026/27 tax year unless legislation changes.
+
+                    SDLT uses a progressive tax-band system. This means
+                    you do not pay one single percentage on the entire
+                    property price. Instead, different portions of the
+                    purchase price are taxed at different rates.
+
+                </p>
+
+                <div class="overflow-x-auto mb-6 border border-slate-200 rounded-xl bg-white">
+
+                    <table class="w-full text-sm">
+
+                        <thead class="bg-navy text-white">
+
+                            <tr>
+
+                                <th class="text-left p-4">Property Price Band</th>
+
+                                <th class="text-left p-4">Standard SDLT Rate</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody class="divide-y divide-slate-200">
+
+                            <tr>
+
+                                <td class="p-4">Up to £125,000</td>
+
+                                <td class="p-4 font-semibold">0%</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td class="p-4">£125,001 – £250,000</td>
+
+                                <td class="p-4 font-semibold">2%</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td class="p-4">£250,001 – £925,000</td>
+
+                                <td class="p-4 font-semibold">5%</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td class="p-4">£925,001 – £1,500,000</td>
+
+                                <td class="p-4 font-semibold">10%</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td class="p-4">Above £1,500,000</td>
+
+                                <td class="p-4 font-semibold">12%</td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="text-slate-600 leading-relaxed mb-6">
+
+                    For example, if you purchase a property for £350,000,
+                    you pay 0% on the first £125,000, 2% on the next
+                    £125,000 and 5% on the remaining £100,000.
+                    This produces an estimated SDLT bill of £7,500.
+
+                    Remember that the purchase price determines how
+                    much falls into each band, rather than determining
+                    a single rate for the whole transaction.
+
+                </p>
+
+
+                <!-- SECTION 2 -->
+
+                <h3 class="text-xl font-bold text-navy mb-3">
+
+                    2. First-Time Buyer Stamp Duty Relief
+
+                </h3>
+
+                <p class="text-slate-600 leading-relaxed mb-5">
+
+                    Buying your first property can come with a valuable
+                    Stamp Duty discount. Eligible first-time buyers
+                    purchasing a residential property in England or
+                    Northern Ireland can benefit from First-Time Buyers'
+                    Relief.
+
+                    Under the 2026/27 rules, qualifying buyers pay no
+                    SDLT on the first £300,000 of the purchase price.
+                    The portion between £300,000 and £500,000 is taxed
+                    at 5%. This means an eligible buyer purchasing a
+                    £400,000 property would pay £5,000 in Stamp Duty,
+                    rather than the standard SDLT amount.
+
+                </p>
+
+                <p class="text-slate-600 leading-relaxed mb-5">
+
+                    However, there is an important restriction.
+                    First-Time Buyers' Relief is only available on
+                    qualifying purchases costing £500,000 or less.
+                    If the property costs more than £500,000, the
+                    relief is completely unavailable. Standard
+                    residential SDLT rates then apply to the entire
+                    purchase price, not simply the amount above £500,000.
+
+                </p>
+
+                <p class="text-slate-600 leading-relaxed mb-6">
+
+                    To qualify, you must be purchasing your first
+                    residential property anywhere in the world and
+                    intend to occupy it as your main residence.
+                    If you are buying jointly, every purchaser must
+                    meet the first-time buyer conditions. Someone
+                    who has previously owned a residential property
+                    or an interest in one may not qualify, even if
+                    they have never owned a property in the UK.
+
+                    Always check HMRC's detailed eligibility guidance
+                    before claiming this relief.
+
+                </p>
+
+
+                <!-- SECTION 3 -->
+
+                <h3 class="text-xl font-bold text-navy mb-3">
+
+                    3. The 5% Additional Property Stamp Duty Surcharge
+
+                </h3>
+
+                <p class="text-slate-600 leading-relaxed mb-5">
+
+                    Buying a second home or investing in a buy-to-let
+                    property can result in a higher Stamp Duty bill.
+                    The higher rates for additional residential
+                    properties generally add five percentage points
+                    to every standard SDLT band.
+
+                    This means the effective rates become 5%, 7%,
+                    10%, 15% and 17% across the five residential
+                    purchase price bands.
+
+                </p>
+
+                <p class="text-slate-600 leading-relaxed mb-5">
+
+                    For example, purchasing an additional residential
+                    property for £300,000 would normally attract
+                    standard SDLT of £5,000. With the additional
+                    property surcharge, the estimated SDLT becomes
+                    £20,000. This is a substantial difference and
+                    should be included when calculating the upfront
+                    costs of a property investment.
+
+                </p>
+
+                <p class="text-slate-600 leading-relaxed mb-5">
+
+                    The surcharge commonly applies where purchasing
+                    another residential property means you will own
+                    more than one residential property worth at least
+                    £40,000. It can apply to buy-to-let investments,
+                    holiday homes and additional residential purchases.
+                    Ownership interests in properties outside the UK
+                    can also be relevant.
+
+                </p>
+
+                <p class="text-slate-600 leading-relaxed mb-6">
+
+                    There are exceptions. For example, buyers replacing
+                    their main residence may avoid the higher rates
+                    if the previous main residence is sold within
+                    the applicable 36-month period. If you purchase
+                    before selling your previous home, the higher
+                    rates may initially apply, although a refund
+                    could be available if the conditions are met.
+                    The rules depend on individual ownership and
+                    transaction circumstances.
+
+                </p>
+
+
+                <!-- SECTION 4 -->
+
+                <h3 class="text-xl font-bold text-navy mb-3">
+
+                    4. How to Use Our Stamp Duty Calculator
+
+                </h3>
+
+                <p class="text-slate-600 leading-relaxed mb-5">
+
+                    Our free Greenexis Property Tools Stamp Duty Calculator is
+                    designed to make estimating property purchase
+                    tax straightforward. Start by entering the
+                    purchase price of the property you are considering.
+                    Next, select the buyer category that best matches
+                    your circumstances: standard next home buyer,
+                    first-time buyer or additional property/buy-to-let
+                    buyer.
+
+                </p>
+
+                <p class="text-slate-600 leading-relaxed mb-5">
+
+                    The calculator automatically works out the
+                    estimated Stamp Duty payable using the relevant
+                    progressive tax bands. You will see the total
+                    SDLT amount, the effective tax rate and a
+                    detailed breakdown showing how much tax is
+                    charged within each band.
+
+                    You can change the property price or buyer
+                    category at any time to compare different
+                    purchasing scenarios.
+
+                </p>
+
+                <p class="text-slate-600 leading-relaxed mb-5">
+
+                    This tool is intended for residential freehold
+                    and lease premium estimates. It does not calculate
+                    every possible SDLT adjustment, including the
+                    separate 2% non-UK resident surcharge, certain
+                    corporate purchases, linked transactions or
+                    lease rental net present value.
+
+                </p>
+
+
+                <!-- SECTION 5 -->
+
+                <h3 class="text-xl font-bold text-navy mb-3">
+
+                    5. When and Where Does Stamp Duty Apply?
+
+                </h3>
+
+                <p class="text-slate-600 leading-relaxed">
+
+                    SDLT applies to qualifying property and land
+                    transactions in England and Northern Ireland.
+                    Scotland and Wales operate separate property
+                    transaction tax systems. Scotland uses Land
+                    and Buildings Transaction Tax (LBTT), while
+                    Wales uses Land Transaction Tax (LTT).
+
+                    In England and Northern Ireland, an SDLT return
+                    and any tax due must generally be submitted and
+                    paid within 14 days of the effective transaction
+                    date. Your conveyancer will normally arrange
+                    the SDLT return and payment as part of the
+                    property purchase process.
+
+                    Before completing a transaction, check the
+                    latest HMRC guidance and seek professional
+                    advice if your circumstances are complicated.
+                    Property tax rules can change, and individual
+                    exemptions or reliefs may affect the final
+                    amount payable.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FAQ SECTION -->
+
+        <section class="py-16 md:py-20">
+
+            <div class="max-w-4xl mx-auto px-6">
+
+                <div class="text-center mb-12">
+
+                    <span class="text-emerald font-semibold text-sm uppercase tracking-wider">
+
+                        Common Questions
+
+                    </span>
+
+                    <h2 class="text-3xl font-bold text-navy mt-3 mb-4">
+
+                        Stamp Duty Calculator FAQs
+
+                    </h2>
+
+                    <p class="text-slate-600">
+
+                        Answers to common questions about UK Stamp Duty
+                        Land Tax and property purchases.
+
+                    </p>
+
+                </div>
+
+
+                <div class="space-y-5">
+
+
+                    <!-- FAQ 1 -->
+
+                    <div class="border border-slate-200 rounded-xl p-6">
+
+                        <h3 class="text-lg font-bold text-navy mb-3">
+
+                            1. How much is Stamp Duty in England in 2026/27?
+
+                        </h3>
+
+                        <p class="text-slate-600 text-sm leading-relaxed">
+
+                            Standard residential SDLT rates are 0% on
+                            the first £125,000, 2% on the portion up to
+                            £250,000, 5% up to £925,000, 10% up to
+                            £1.5 million and 12% above £1.5 million.
+                            These rates apply progressively to the
+                            relevant portions of the property price.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- FAQ 2 -->
+
+                    <div class="border border-slate-200 rounded-xl p-6">
+
+                        <h3 class="text-lg font-bold text-navy mb-3">
+
+                            2. Do first-time buyers pay Stamp Duty in 2026/27?
+
+                        </h3>
+
+                        <p class="text-slate-600 text-sm leading-relaxed">
+
+                            Eligible first-time buyers pay no Stamp Duty
+                            on the first £300,000 and 5% on the portion
+                            between £300,000 and £500,000. Properties
+                            costing more than £500,000 do not qualify
+                            for this relief, and standard rates apply
+                            to the entire purchase price.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- FAQ 3 -->
+
+                    <div class="border border-slate-200 rounded-xl p-6">
+
+                        <h3 class="text-lg font-bold text-navy mb-3">
+
+                            3. What is the additional property Stamp Duty surcharge?
+
+                        </h3>
+
+                        <p class="text-slate-600 text-sm leading-relaxed">
+
+                            The higher rates for additional residential
+                            properties generally add 5 percentage
+                            points to every standard SDLT band.
+                            This means rates of 5%, 7%, 10%, 15%
+                            and 17%. The surcharge commonly affects
+                            second homes and buy-to-let purchases,
+                            subject to the relevant ownership rules
+                            and exemptions.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- FAQ 4 -->
+
+                    <div class="border border-slate-200 rounded-xl p-6">
+
+                        <h3 class="text-lg font-bold text-navy mb-3">
+
+                            4. Does Stamp Duty apply in Scotland and Wales?
+
+                        </h3>
+
+                        <p class="text-slate-600 text-sm leading-relaxed">
+
+                            No. Scotland uses Land and Buildings
+                            Transaction Tax (LBTT), while Wales
+                            uses Land Transaction Tax (LTT).
+                            This calculator is specifically designed
+                            for residential Stamp Duty Land Tax
+                            transactions in England and Northern Ireland.
+
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="bg-navy text-slate-300">
+
+        <div class="max-w-7xl mx-auto px-6 pt-14 pb-8">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 mb-12">
+
+
+                <!-- BRAND -->
+
+                <div>
+
+                    <a href="index.html"
+                       class="text-2xl font-extrabold text-white">
+
+                        Greenexis Group Ltd <span class="text-emerald-400">UK</span>
+
+                    </a>
+
+                    <p class="text-sm text-slate-400 mt-5 leading-relaxed max-w-sm">
+
+                        Helping UK homeowners, buyers and property
+                        investors make more informed property decisions
+                        through simple, free financial calculators.
+
+                    </p>
+
+                </div>
+
+
+                <!-- TOOLS -->
+
+                <div>
+
+                    <h3 class="text-white font-bold text-lg mb-5">
+
+                        Our Calculators
+
+                    </h3>
+
+                    <ul class="space-y-3 text-sm">
+
+                        <li>
+                            <a href="stamp-duty-calculator.html"
+                               class="hover:text-emerald-400 transition">
+                                Stamp Duty Calculator
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="mortgage-overpayment-calculator.html"
+                               class="hover:text-emerald-400 transition">
+                                Mortgage Overpayment Calculator
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="buy-to-let-yield-calculator.html"
+                               class="hover:text-emerald-400 transition">
+                                Buy-to-Let Yield Calculator
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="moving-house-cost-calculator.html"
+                               class="hover:text-emerald-400 transition">
+                                Moving House Cost Calculator
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- INFORMATION -->
+
+                <div>
+
+                    <h3 class="text-white font-bold text-lg mb-5">
+
+                        Greenexis Property Tools
+
+                    </h3>
+
+                    <ul class="space-y-3 text-sm">
+
+                        <li>
+                            <a href="index.html"
+                               class="hover:text-emerald-400 transition">
+                                Home
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="index.html#calculators"
+                               class="hover:text-emerald-400 transition">
+                                All Calculators
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- DISCLAIMER -->
+
+            <div class="border-t border-slate-700 pt-8 mb-8">
+
+                <h3 class="text-white font-semibold mb-3">
+
+                    Important Disclaimer
+
+                </h3>
+
+                <p class="text-xs text-slate-400 leading-relaxed">
+
+                    Greenexis Property Tools calculators provide informational
+                    estimates only. Results are based on the information
+                    entered by users and should not be considered
+                    definitive financial, tax, legal or mortgage advice.
+                    Calculations may not reflect every individual
+                    circumstance, applicable exemption, lender policy
+                    or legislative change. Tax rules and thresholds
+                    can change, so always verify relevant figures with
+                    HMRC or an appropriately qualified professional
+                    before making financial decisions. Greenexis Property Tools
+                    does not provide regulated financial advice.
+
+                </p>
+
+            </div>
+
+
+            <!-- COPYRIGHT -->
+
+            <div class="border-t border-slate-700 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+
+                <p class="text-xs text-slate-500">
+
+                    © <span id="current-year">2026</span> Greenexis Property Tools.
+                    All rights reserved.
+
+                </p>
+
+                <p class="text-xs text-slate-500">
+
+                    Free UK Property & Mortgage Calculators
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- VANILLA JAVASCRIPT -->
+
+    <script>
+
+        // -----------------------------------------
+        // MOBILE NAVIGATION
+        // -----------------------------------------
+
+        const menuToggle = document.getElementById('menu-toggle');
+
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuToggle.addEventListener('click', () => {
+
+            const isExpanded =
+                menuToggle.getAttribute('aria-expanded') === 'true';
+
+            menuToggle.setAttribute(
+                'aria-expanded',
+                String(!isExpanded)
+            );
+
+            mobileMenu.classList.toggle('hidden');
+
+            mobileMenu.classList.toggle('flex');
+
+        });
+
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+
+            link.addEventListener('click', () => {
+
+                mobileMenu.classList.add('hidden');
+
+                mobileMenu.classList.remove('flex');
+
+                menuToggle.setAttribute('aria-expanded', 'false');
+
+            });
+
+        });
+
+
+        // -----------------------------------------
+        // COPYRIGHT YEAR
+        // -----------------------------------------
+
+        document.getElementById('current-year').textContent =
+            new Date().getFullYear();
+
+
+        // -----------------------------------------
+        // STAMP DUTY CALCULATOR
+        // -----------------------------------------
+
+        const propertyPriceInput =
+            document.getElementById('property-price');
+
+        const buyerTypeInput =
+            document.getElementById('buyer-type');
+
+        const totalTaxOutput =
+            document.getElementById('total-tax');
+
+        const effectiveRateOutput =
+            document.getElementById('effective-rate');
+
+        const displayPriceOutput =
+            document.getElementById('display-price');
+
+        const breakdownBody =
+            document.getElementById('breakdown-body');
+
+        const breakdownTotal =
+            document.getElementById('breakdown-total');
+
+        const firstTimeNotice =
+            document.getElementById('first-time-notice');
+
+
+        // Currency formatter
+
+        const currencyFormatter = new Intl.NumberFormat('en-GB', {
+
+            style: 'currency',
+
+            currency: 'GBP',
+
+            minimumFractionDigits: 2,
+
+            maximumFractionDigits: 2
+
+        });
+
+
+        function formatCurrency(amount) {
+
+            return currencyFormatter.format(amount);
+
+        }
+
+
+        // Standard residential SDLT bands
+
+        const standardBands = [
+
+            {
+                label: '£0 – £125,000',
+                lower: 0,
+                upper: 125000,
+                rate: 0
+            },
+
+            {
+                label: '£125,000 – £250,000',
+                lower: 125000,
+                upper: 250000,
+                rate: 0.02
+            },
+
+            {
+                label: '£250,000 – £925,000',
+                lower: 250000,
+                upper: 925000,
+                rate: 0.05
+            },
+
+            {
+                label: '£925,000 – £1,500,000',
+                lower: 925000,
+                upper: 1500000,
+                rate: 0.10
+            },
+
+            {
+                label: 'Above £1,500,000',
+                lower: 1500000,
+                upper: Infinity,
+                rate: 0.12
+            }
+
+        ];
+
+
+        // First-time buyer relief bands
+
+        const firstTimeBands = [
+
+            {
+                label: '£0 – £300,000',
+                lower: 0,
+                upper: 300000,
+                rate: 0
+            },
+
+            {
+                label: '£300,000 – £500,000',
+                lower: 300000,
+                upper: 500000,
+                rate: 0.05
+            }
+
+        ];
+
+
+        // Calculate progressive SDLT
+
+        function calculateSDLT(price, buyerType) {
+
+            let bands;
+
+            let surcharge = 0;
+
+            let firstTimeReliefApplied = false;
+
+
+            // Determine applicable tax bands
+
+            if (buyerType === 'first-time' && price <= 500000) {
+
+                bands = firstTimeBands;
+
+                firstTimeReliefApplied = true;
+
+            }
+
+            else if (buyerType === 'additional') {
+
+                bands = standardBands;
+
+                surcharge = 0.05;
+
+            }
+
+            else {
+
+                bands = standardBands;
+
+            }
+
+
+            // Calculate individual tax bands
+
+            let totalTax = 0;
+
+            const breakdown = [];
+
+
+            bands.forEach(band => {
+
+                const taxableAmount = Math.max(
+
+                    0,
+
+                    Math.min(price, band.upper) - band.lower
+
+                );
+
+
+                const applicableRate = band.rate + surcharge;
+
+                const taxDue = taxableAmount * applicableRate;
+
+
+                totalTax += taxDue;
+
+
+                breakdown.push({
+
+                    label: band.label,
+
+                    rate: applicableRate,
+
+                    taxableAmount: taxableAmount,
+
+                    taxDue: taxDue
+
+                });
+
+            });
+
+
+            return {
+
+                totalTax: totalTax,
+
+                breakdown: breakdown,
+
+                firstTimeReliefApplied: firstTimeReliefApplied
+
+            };
+
+        }
+
+
+        // Update calculator display
+
+        function updateCalculator() {
+
+            let price = Number(propertyPriceInput.value);
+
+            const buyerType = buyerTypeInput.value;
+
+
+            // Validate property price
+
+            if (
+
+                propertyPriceInput.value.trim() === '' ||
+
+                !Number.isFinite(price) ||
+
+                price < 0 ||
+
+                price > 100000000
+
+            ) {
+
+                totalTaxOutput.textContent = 'Enter a valid price';
+
+                effectiveRateOutput.textContent = '—';
+
+                displayPriceOutput.textContent = '—';
+
+                breakdownTotal.textContent = '—';
+
+                breakdownBody.innerHTML = `
+
+                    <tr>
+
+                        <td colspan="4" class="text-center text-red-600 py-6">
+
+                            Please enter a property price between £0 and £100 million.
+
+                        </td>
+
+                    </tr>
+
+                `;
+
+                firstTimeNotice.classList.add('hidden');
+
+                return;
+
+            }
+
+
+            // Calculate SDLT
+
+            const result = calculateSDLT(price, buyerType);
+
+
+            // Display first-time buyer notice
+
+            if (buyerType === 'first-time' && price > 500000) {
+
+                firstTimeNotice.classList.remove('hidden');
+
+            } else {
+
+                firstTimeNotice.classList.add('hidden');
+
+            }
+
+
+            // Calculate effective rate
+
+            const effectiveRate = price > 0
+
+                ? (result.totalTax / price) * 100
+
+                : 0;
+
+
+            // Update main results
+
+            totalTaxOutput.textContent =
+                formatCurrency(result.totalTax);
+
+            effectiveRateOutput.textContent =
+                effectiveRate.toFixed(2) + '%';
+
+            displayPriceOutput.textContent =
+                formatCurrency(price);
+
+
+            // Build breakdown table
+
+            breakdownBody.innerHTML = '';
+
+
+            result.breakdown.forEach(band => {
+
+                const row = document.createElement('tr');
+
+
+                const bandCell = document.createElement('td');
+
+                bandCell.textContent = band.label;
+
+
+                const rateCell = document.createElement('td');
+
+                rateCell.textContent =
+                    (band.rate * 100).toFixed(0) + '%';
+
+
+                const amountCell = document.createElement('td');
+
+                amountCell.textContent =
+                    formatCurrency(band.taxableAmount);
+
+
+                const taxCell = document.createElement('td');
+
+                taxCell.textContent =
+                    formatCurrency(band.taxDue);
+
+                taxCell.className = 'font-semibold text-navy';
+
+
+                row.appendChild(bandCell);
+
+                row.appendChild(rateCell);
+
+                row.appendChild(amountCell);
+
+                row.appendChild(taxCell);
+
+
+                breakdownBody.appendChild(row);
+
+            });
+
+
+            // Update breakdown total
+
+            breakdownTotal.textContent =
+                formatCurrency(result.totalTax);
+
+        }
+
+
+        // Listen for changes
+
+        propertyPriceInput.addEventListener(
+
+            'input',
+
+            updateCalculator
+
+        );
+
+
+        buyerTypeInput.addEventListener(
+
+            'change',
+
+            updateCalculator
+
+        );
+
+
+        // Initial calculation
+
+        updateCalculator();
+
+
+    </script>
+
+</body>
+</html>
+© 2026 Greenexis Group Ltd. All rights reserved.
